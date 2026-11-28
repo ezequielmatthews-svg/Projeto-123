@@ -90,7 +90,7 @@ code { font-family: var(--font-mono); color: var(--amber); }
 
   <div class="side">
     <h1>Os Valença · Parte Final</h1>
-    <p>Fita Maldita · A Dívida dos Valença, Parte Final · 9:16, 1080×1920, 46 s · se entende sozinha</p>
+    <p>Fita Maldita · A Dívida dos Valença, Parte Final · 9:16, 1080×1920, 50 s · se entende sozinha</p>
 
     <div class="deck" role="group" aria-label="Controles">
       <button class="btn primary" id="play" type="button" aria-pressed="false">
@@ -121,7 +121,7 @@ code { font-family: var(--font-mono); color: var(--amber); }
       <li><b>3–15 s</b><span>Os retratos, o pai, a foto do Rafa com cinco anos: “Meu pai entregou o meu irmão.” A coisa dorme no sofá de olhos abertos.</span></li>
       <li><b>15–21 s</b><span>O resto da fita do avô: “Quem foi entregue só volta se alguém desfizer o trato. Queima o recibo.”</span></li>
       <li><b>21–33 s</b><span>A foto “PAGO. 1999.” pega fogo. O “Rafa” sorri pela primeira vez: “Obrigado, Tiago.” O sofá fica vazio; o cobertor escorrega.</span></li>
-      <li class="hot"><b>33–46 s</b><span>3:33 — e o Tiago continua vivo. Três batidas. Uma voz de criança: “Tiago? Abre. Sou eu, o Rafa.” Dois pezinhos na luz por baixo da porta. VOCÊ ABRIRIA?</span></li>
+      <li class="hot"><b>33–50 s</b><span>3:33 — e o Tiago continua vivo. Três batidas. Uma voz de criança: “Tiago? Abre. Sou eu, o Rafa.” Dois pezinhos na luz por baixo da porta. VOCÊ ABRIRIA?</span></li>
     </ol>
 
     <div class="export"><p>Gerar o MP4 para postar (vídeo + som): <code>npm run render:valenca3</code> → <code>out/valenca-parte3.mp4</code></p></div>
@@ -143,7 +143,7 @@ const R = EXPORT || qs.has('hd') ? 2 : 1;      // prévia em 540x960, exportaç�
 const LW = 540, LH = 960;                     // coordenadas lógicas (9:16)
 const W = LW * R, H = LH * R;
 const WIN = { x: 0, y: 165, w: 540, h: 405 };  // janela 4:3 da "fita" dentro do 9:16
-const FPS = 24, L = 1104;                     // 46 s
+const FPS = 24, L = 1200;                     // 50 s
 const TV_ON = 624;                            // a TV liga sozinha aos 26 s
 const BGS = EXPORT ? 5 : 3;                   // resolução da pintura de fundo (para os closes)
 const INK = '#120d16';
@@ -746,7 +746,7 @@ function drawMacaneta(d, f, o, pass) {
     cel(box(360, 196, 60, 80, 6), '#b8a070', '#8a7450', 773, { sh: 3 });                                // espelho da fechadura
     cel(circ(390, 222, 18, 18, 12), '#c8ad6a', '#8f7a45', 774, { sh: 3 });                              // maçaneta
     // a mão do Tiago, parada em cima, tremendo
-    const hx = 400 + tr, hy = 150 + tr * .6 - Math.min(1, Math.max(0, (t - 40.5) / 3)) * -30;
+    const hx = 400 + tr, hy = 150 + tr * .6 - Math.min(1, Math.max(0, (t - 41.5) / 4)) * -30;
     cel([[hx - 40, hy - 30], [hx + 30, hy - 40], [hx + 60, hy + 10], [hx + 40, hy + 44], [hx - 30, hy + 40], [hx - 54, hy]], SKIN, SKINSH, 780, { sh: 4 });
     for (let i = 0; i < 4; i++) cel(limb([[hx - 24 + i * 18, hy + 34], [hx - 26 + i * 18, hy + 52], [hx - 28 + i * 18, hy + 62]], [12, 10, 8]), SKIN, SKINSH, 781 + i, { lw: 2.2 });
     cel(limb([[hx + 120, hy - 60], [hx + 50, hy - 10]], [44, 40]), '#3d4048', '#2a2c33', 786, { sh: 4 });  // manga
@@ -783,9 +783,10 @@ const SHOTS = [
   S(31.5, 33.6, 'sala', [1.6, 120, 250, 1.75, 110, 262], { clock: 3 * 60 + 33 }),
   S(33.6, 35.6, 'sala', [5.4, 300, 64, 6.2, 300, 64], { clock: 3 * 60 + 33, sweep: 1 }),
   S(35.6, 38.6, 'sala', [2.3, 470, 200, 2.6, 470, 210], { clock: 3 * 60 + 33 }),
-  S(38.6, 40.8, 'macaneta', [1.0, 300, 210, 1.15, 330, 220], {}),
-  S(40.8, 44.0, 'macaneta', [1.4, 380, 200, 1.8, 390, 215], {}),
-  S(44.0, 46.0, 'card', [1.0, 270, 202, 1.0, 270, 202], { clock: 3 * 60 + 33 }),
+  S(38.6, 41.2, 'macaneta', [1.0, 300, 210, 1.15, 330, 220], {}),
+  S(41.2, 44.4, 'macaneta', [1.4, 380, 200, 1.6, 390, 215], {}),
+  S(44.4, 47.8, 'macaneta', [1.9, 260, 380, 2.3, 265, 392], {}),
+  S(47.8, 50.0, 'card', [1.0, 270, 202, 1.0, 270, 202], { clock: 3 * 60 + 33 }),
 ];
 const shotAt = t => SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
 const TAPE_ON = t => { const s = shotAt(t); return !!(s && s.o.tape); };
@@ -837,7 +838,7 @@ function drawScene(t, f) {
   const env = card ? 'macaneta' : shot.env;
   const u = card ? 0 : E.io((t - shot.a) / Math.max(1, shot.b - shot.a));
   const [z0, x0, y0, z1, x1, y1] = shot.cam;
-  const dd = card ? sec(43.9) : d;
+  const dd = card ? sec(47.7) : d;
   const o = Object.assign({}, shot.o);
   if (o.spin) { const k = E.o((t - shot.a) / (shot.b - shot.a)); o.clock = lerp(23 * 60 + 58, 27 * 60 + 33, k); }
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -1080,7 +1081,7 @@ function wavBase64() {
 /* ============================================================
    FOLHA DE EXPOSIÇÃO
    ============================================================ */
-const SECTIONS = [[0, 72, 'GANCHO'], [72, 240, 'O RESUMO'], [240, 360, 'O FALSO'], [360, 504, 'A REGRA'], [504, 648, 'O RECIBO'], [648, 806, 'OBRIGADO'], [806, 926, '3:33'], [926, 1056, 'A PORTA'], [1056, 1104, 'VOCÊ ABRIRIA?']];
+const SECTIONS = [[0, 72, 'GANCHO'], [72, 240, 'O RESUMO'], [240, 360, 'O FALSO'], [360, 504, 'A REGRA'], [504, 648, 'O RECIBO'], [648, 806, 'OBRIGADO'], [806, 926, '3:33'], [926, 1147, 'A PORTA'], [1147, 1200, 'VOCÊ ABRIRIA?']];
 const isSmear = () => false;
 const xs = document.getElementById('xs'), xctx = xs.getContext('2d');
 function drawXSheet(t) {

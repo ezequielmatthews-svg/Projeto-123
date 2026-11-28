@@ -1,0 +1,114 @@
+{
+ "episodio": "Os Valença · Parte Final",
+ "duracao": 50,
+ "efeitos": [
+  {
+   "arquivo": "../valenca/03-casa-noite.mp3",
+   "trechos": [
+    [
+     0,
+     50
+    ]
+   ],
+   "volume": -20,
+   "fade": 0.6
+  },
+  {
+   "arquivo": "../valenca/02-relogio.mp3",
+   "trechos": [
+    [
+     0,
+     15
+    ],
+    [
+     27,
+     33.6
+    ]
+   ],
+   "volume": -15
+  },
+  {
+   "arquivo": "../valenca/02-relogio.mp3",
+   "trechos": [
+    [
+     33.6,
+     35.6
+    ]
+   ],
+   "volume": -7
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 0.0,
+   "volume": -6
+  },
+  {
+   "arquivo": "../valenca/05-videocassete.mp3",
+   "inicio": 14.6,
+   "volume": -10
+  },
+  {
+   "arquivo": "../valenca/06-fita-vhs.mp3",
+   "trechos": [
+    [
+     15.0,
+     21.0
+    ]
+   ],
+   "volume": -17,
+   "fade": 0.2
+  },
+  {
+   "arquivo": "../valenca/07-fita-engasgo.mp3",
+   "inicio": 20.7,
+   "volume": -8
+  },
+  {
+   "arquivo": "../regra316/02-chuva.mp3",
+   "trechos": [
+    [
+     23.4,
+     27.0
+    ]
+   ],
+   "volume": -16,
+   "fade": 0.4
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "inicio": 27.0,
+   "volume": -12
+  },
+  {
+   "arquivo": "../valenca/09-assoalho.mp3",
+   "inicio": 31.4,
+   "volume": -9,
+   "pan": -0.6
+  },
+  {
+   "arquivo": "../valenca/13-relogio-para.mp3",
+   "inicio": 35.4,
+   "volume": -5
+  },
+  {
+   "arquivo": "../valenca/08-batidas.mp3",
+   "inicio": 35.62,
+   "volume": -2
+  },
+  {
+   "arquivo": "../valenca/10-respiracao.mp3",
+   "inicio": 38.8,
+   "volume": -12
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "inicio": 41.2,
+   "volume": -10
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 47.8,
+   "volume": -8
+  }
+ ]
+}

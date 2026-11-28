@@ -3,7 +3,7 @@ import re
 src = open('scripts/episodios/montar_valenca2.py', encoding='utf-8').read()
 exec(src[:src.index('a = s.index("const SHOTS = [")')])   # s: valenca.html com as cenas da Parte 2 (caixa, foto do Rafa)
 
-rep("const FPS = 24, L = 1032;                     // 43 s", "const FPS = 24, L = 1104;                     // 46 s")
+rep("const FPS = 24, L = 1032;                     // 43 s", "const FPS = 24, L = 1200;                     // 50 s")
 s = re.sub(r"const ONES = \[.*?\];.*\n", "const ONES = [[0, 40], [560, 660], [740, 800], [860, 900]];  // ele senta, o fogo, o sorriso, as batidas\n", s, count=1)
 rep("const KNOCKS = [5.5, 6.08, 6.62];", "const KNOCKS = [35.9, 36.48, 37.02];")
 rep("const AVO_TALK = [[11.1, 13.2]];", "const AVO_TALK = [[15.3, 21.0]];")
@@ -82,7 +82,7 @@ function drawMacaneta(d, f, o, pass) {
     cel(box(360, 196, 60, 80, 6), '#b8a070', '#8a7450', 773, { sh: 3 });                                // espelho da fechadura
     cel(circ(390, 222, 18, 18, 12), '#c8ad6a', '#8f7a45', 774, { sh: 3 });                              // maçaneta
     // a mão do Tiago, parada em cima, tremendo
-    const hx = 400 + tr, hy = 150 + tr * .6 - Math.min(1, Math.max(0, (t - 40.5) / 3)) * -30;
+    const hx = 400 + tr, hy = 150 + tr * .6 - Math.min(1, Math.max(0, (t - 41.5) / 4)) * -30;
     cel([[hx - 40, hy - 30], [hx + 30, hy - 40], [hx + 60, hy + 10], [hx + 40, hy + 44], [hx - 30, hy + 40], [hx - 54, hy]], SKIN, SKINSH, 780, { sh: 4 });
     for (let i = 0; i < 4; i++) cel(limb([[hx - 24 + i * 18, hy + 34], [hx - 26 + i * 18, hy + 52], [hx - 28 + i * 18, hy + 62]], [12, 10, 8]), SKIN, SKINSH, 781 + i, { lw: 2.2 });
     cel(limb([[hx + 120, hy - 60], [hx + 50, hy - 10]], [44, 40]), '#3d4048', '#2a2c33', 786, { sh: 4 });  // manga
@@ -114,11 +114,12 @@ s = s[:a] + """const SHOTS = [
   S(31.5, 33.6, 'sala', [1.6, 120, 250, 1.75, 110, 262], { clock: 3 * 60 + 33 }),
   S(33.6, 35.6, 'sala', [5.4, 300, 64, 6.2, 300, 64], { clock: 3 * 60 + 33, sweep: 1 }),
   S(35.6, 38.6, 'sala', [2.3, 470, 200, 2.6, 470, 210], { clock: 3 * 60 + 33 }),
-  S(38.6, 40.8, 'macaneta', [1.0, 300, 210, 1.15, 330, 220], {}),
-  S(40.8, 44.0, 'macaneta', [1.4, 380, 200, 1.8, 390, 215], {}),
-  S(44.0, 46.0, 'card', [1.0, 270, 202, 1.0, 270, 202], { clock: 3 * 60 + 33 }),
+  S(38.6, 41.2, 'macaneta', [1.0, 300, 210, 1.15, 330, 220], {}),
+  S(41.2, 44.4, 'macaneta', [1.4, 380, 200, 1.6, 390, 215], {}),
+  S(44.4, 47.8, 'macaneta', [1.9, 260, 380, 2.3, 265, 392], {}),
+  S(47.8, 50.0, 'card', [1.0, 270, 202, 1.0, 270, 202], { clock: 3 * 60 + 33 }),
 ];""" + s[b:]
-rep("const dd = card ? sec(81.5) : d;", "const dd = card ? sec(43.9) : d;")
+rep("const dd = card ? sec(81.5) : d;", "const dd = card ? sec(47.7) : d;")
 rep("const env = card ? 'sala' : shot.env;", "const env = card ? 'macaneta' : shot.env;")
 rep("const k = Math.min(1, (t - SHOTS[SHOTS.length - 1].a) / 8);", "const k = Math.min(1, (t - SHOTS[SHOTS.length - 1].a) / 6);")
 rep("c.strokeText('O QUE VOCÊ FARIA?', LW / 2, WIN.y + 52); c.fillStyle = '#ff2a3d'; c.fillText('O QUE VOCÊ FARIA?', LW / 2, WIN.y + 52);", "c.strokeText('VOCÊ ABRIRIA?', LW / 2, WIN.y + 52); c.fillStyle = '#ff2a3d'; c.fillText('VOCÊ ABRIRIA?', LW / 2, WIN.y + 52);")
@@ -149,14 +150,14 @@ rep("osd('SP  0:' + String(Math.floor((t - sec(30)) / FPS) % 60).padStart(2, '0'
 rep('<script src="sons-valenca.js"></script>\n<script src="narracao-valenca.js"></script>', '<script src="sons-valenca3.js"></script>\n<script src="narracao-valenca3.js"></script>')
 s = re.sub(r"<title>.*?</title>", "<title>Os Valença · Parte Final</title>", s, count=1)
 s = re.sub(r"<h1>.*?</h1>", "<h1>Os Valença · Parte Final</h1>", s, count=1)
-s = re.sub(r'(<div class="side">\s*<h1>.*?</h1>\s*)<p>.*?</p>', lambda m: m.group(1) + '<p>Fita Maldita · A Dívida dos Valença, Parte Final · 9:16, 1080×1920, 46 s · se entende sozinha</p>', s, count=1, flags=re.S)
-s = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = [[0, 72, 'GANCHO'], [72, 240, 'O RESUMO'], [240, 360, 'O FALSO'], [360, 504, 'A REGRA'], [504, 648, 'O RECIBO'], [648, 806, 'OBRIGADO'], [806, 926, '3:33'], [926, 1056, 'A PORTA'], [1056, 1104, 'VOCÊ ABRIRIA?']];", s, count=1)
+s = re.sub(r'(<div class="side">\s*<h1>.*?</h1>\s*)<p>.*?</p>', lambda m: m.group(1) + '<p>Fita Maldita · A Dívida dos Valença, Parte Final · 9:16, 1080×1920, 50 s · se entende sozinha</p>', s, count=1, flags=re.S)
+s = re.sub(r"const SECTIONS = \[.*?\];", "const SECTIONS = [[0, 72, 'GANCHO'], [72, 240, 'O RESUMO'], [240, 360, 'O FALSO'], [360, 504, 'A REGRA'], [504, 648, 'O RECIBO'], [648, 806, 'OBRIGADO'], [806, 926, '3:33'], [926, 1147, 'A PORTA'], [1147, 1200, 'VOCÊ ABRIRIA?']];", s, count=1)
 s = re.sub(r'<ol class="beats">.*?</ol>', '''<ol class="beats">
       <li class="hot"><b>0–3 s</b><span>PARTE FINAL. O “Rafa” senta no sofá, de olhos abertos: “Tiago? Que horas são?”</span></li>
       <li><b>3–15 s</b><span>Os retratos, o pai, a foto do Rafa com cinco anos: “Meu pai entregou o meu irmão.” A coisa dorme no sofá de olhos abertos.</span></li>
       <li><b>15–21 s</b><span>O resto da fita do avô: “Quem foi entregue só volta se alguém desfizer o trato. Queima o recibo.”</span></li>
       <li><b>21–33 s</b><span>A foto “PAGO. 1999.” pega fogo. O “Rafa” sorri pela primeira vez: “Obrigado, Tiago.” O sofá fica vazio; o cobertor escorrega.</span></li>
-      <li class="hot"><b>33–46 s</b><span>3:33 — e o Tiago continua vivo. Três batidas. Uma voz de criança: “Tiago? Abre. Sou eu, o Rafa.” Dois pezinhos na luz por baixo da porta. VOCÊ ABRIRIA?</span></li>
+      <li class="hot"><b>33–50 s</b><span>3:33 — e o Tiago continua vivo. Três batidas. Uma voz de criança: “Tiago? Abre. Sou eu, o Rafa.” Dois pezinhos na luz por baixo da porta. VOCÊ ABRIRIA?</span></li>
     </ol>''', s, flags=re.S)
 s = s.replace("<code>npm run render:valenca</code> → <code>out/valenca-parte1.mp4</code>", "<code>npm run render:valenca3</code> → <code>out/valenca-parte3.mp4</code>")
 open('terror/valenca3.html', 'w', encoding='utf-8').write(s)

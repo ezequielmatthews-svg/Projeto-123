@@ -1,0 +1,93 @@
+{
+  "episodio": "Fita Maldita · Os Valença · Parte Final",
+  "frames": 1200,
+  "vozes": {
+    "tiago": "ElevenLabs · Antônio · eleven_v4",
+    "avo": "ElevenLabs · Sergio · eleven_v4",
+    "coisa": "ElevenLabs · Leandro (a voz do Rafa adulto) · eleven_v4",
+    "rafa": "Leandro (o mesmo áudio das Partes 1 e 2) · e Bianca com voz infantil (o Rafa de cinco anos)"
+  },
+  "falas": [
+    {
+      "personagem": "rafa",
+      "inicio": 0.15,
+      "arquivo": "voz/elevenlabs/valenca2/08-rafa.mp3",
+      "pausa_max": 0.3,
+      "tempo": 1.12,
+      "limite": 3.4,
+      "fala": "[tired] Tiago? Que horas são?",
+      "legenda": "TIAGO? QUE HORAS SÃO?"
+    },
+    {
+      "personagem": "tiago",
+      "inicio": 3.25,
+      "arquivo": "voz/elevenlabs/valenca3/01.mp3",
+      "pausa_max": 0.25,
+      "tempo": 1.22,
+      "limite": 10.3,
+      "fala": "[low, tense] Na minha família, todo mundo morre aos trinta e três. Meu pai tentou escapar: entregou o meu irmão, o Rafa, com cinco anos.",
+      "legenda": "NA MINHA FAMÍLIA, TODO MUNDO MORRE AOS *33*. MEU PAI TENTOU ESCAPAR: ENTREGOU O MEU IRMÃO, O RAFA, COM *CINCO ANOS*."
+    },
+    {
+      "personagem": "tiago",
+      "inicio": 10.35,
+      "arquivo": "voz/elevenlabs/valenca3/02.mp3",
+      "pausa_max": 0.3,
+      "limite": 15.1,
+      "fala": "[whispers] Desde então, uma coisa dorme no nosso sofá. Com a cara dele.",
+      "legenda": "DESDE ENTÃO, UMA COISA DORME NO NOSSO SOFÁ. *COM A CARA DELE*.",
+      "tempo": 1.08
+    },
+    {
+      "personagem": "avo",
+      "inicio": 15.3,
+      "arquivo": "voz/elevenlabs/valenca3/03-avo.mp3",
+      "pausa_max": 0.45,
+      "limite": 21.0,
+      "fala": "[serious, slow] Quem foi entregue só volta se alguém desfizer o trato. Queima o recibo.",
+      "legenda": "QUEM FOI ENTREGUE SÓ VOLTA SE ALGUÉM DESFIZER O TRATO. *QUEIMA O RECIBO*."
+    },
+    {
+      "personagem": "tiago",
+      "inicio": 21.6,
+      "arquivo": "voz/elevenlabs/valenca3/04.mp3",
+      "limite": 24.0,
+      "fala": "[whispers] O recibo era a foto.",
+      "legenda": "O RECIBO ERA *A FOTO*."
+    },
+    {
+      "personagem": "coisa",
+      "inicio": 28.8,
+      "arquivo": "voz/elevenlabs/valenca3/05-coisa.mp3",
+      "limite": 31.3,
+      "fala": "[softly, calm, almost tender] Obrigado, Tiago.",
+      "legenda": "*OBRIGADO, TIAGO.*"
+    },
+    {
+      "personagem": "rafa",
+      "inicio": 37.35,
+      "arquivo": "voz/elevenlabs/valenca3/06-rafa-crianca.mp3",
+      "pausa_max": 0.45,
+      "limite": 41.2,
+      "fala": "[childlike voice, small and sleepy, behind a door] Tiago? Abre. Sou eu, o Rafa.",
+      "legenda": "TIAGO? ABRE. SOU EU, *O RAFA*."
+    },
+    {
+      "personagem": "tiago",
+      "inicio": 41.3,
+      "arquivo": "voz/elevenlabs/valenca3/07.mp3",
+      "pausa_max": 0.6,
+      "limite": 47.8,
+      "fala": "[whispers, shaken] O Rafa tinha cinco anos quando foi embora. E a voz do outro lado da porta... ainda tinha cinco,",
+      "legenda": "O RAFA TINHA CINCO ANOS QUANDO FOI EMBORA. E A VOZ DO OUTRO LADO DA PORTA... *AINDA TINHA CINCO*,"
+    }
+  ],
+  "legendas_extra": [
+    {
+      "inicio": 35.85,
+      "fim": 37.3,
+      "legenda": "*TOC. TOC. TOC.*",
+      "personagem": "coisa"
+    }
+  ]
+}
