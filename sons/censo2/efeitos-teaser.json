@@ -1,0 +1,68 @@
+{
+ "episodio": "Censo 1991 · Corpo Seco (teaser)",
+ "duracao": 15,
+ "efeitos": [
+  {
+   "arquivo": "../corredor/12-noite.mp3",
+   "trechos": [
+    [
+     0,
+     2
+    ],
+    [
+     5,
+     15
+    ]
+   ],
+   "volume": -23,
+   "fade": 0.3
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "trechos": [
+    [
+     5,
+     12.5
+    ]
+   ],
+   "volume": -15,
+   "fade": 0.3
+  },
+  {
+   "arquivo": "../valenca/09-assoalho.mp3",
+   "inicio": 0.05,
+   "volume": -12
+  },
+  {
+   "arquivo": "../corredor/05-passos.mp3",
+   "trechos": [
+    [
+     5,
+     8
+    ]
+   ],
+   "volume": -20,
+   "fade": 0.2
+  },
+  {
+   "arquivo": "../valenca/09-assoalho.mp3",
+   "inicio": 9.9,
+   "volume": -5
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 10.0,
+   "volume": -8
+  },
+  {
+   "arquivo": "../corredor/08-susto.mp3",
+   "inicio": 10.05,
+   "volume": -17
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 12.5,
+   "volume": -12
+  }
+ ]
+}

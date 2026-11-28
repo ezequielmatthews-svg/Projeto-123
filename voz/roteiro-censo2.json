@@ -1,0 +1,137 @@
+{
+ "episodio": "Fita Maldita · Censo 1991 · Casa 2 · O Corpo Seco",
+ "frames": 1680,
+ "vozes": {
+  "narrador": "ElevenLabs · Antônio (Valdir) · eleven_v4",
+  "avo": "ElevenLabs · Sergio (Seu Joaquim) · eleven_v4"
+ },
+ "falas": [
+  {
+   "personagem": "narrador",
+   "inicio": 0.15,
+   "arquivo": "voz/elevenlabs/censo2/01.mp3",
+   "limite": 3.0,
+   "fala": "[whispers, frightened] Tinha um rosto no tronco.",
+   "legenda": "TINHA UM ROSTO NO *TRONCO*."
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 3.2,
+   "arquivo": "voz/elevenlabs/censo2/02.mp3",
+   "limite": 9.0,
+   "fala": "[calm, remembering] Casa dois. Goiás, junho de noventa e um. Um velho e um neto, no meio do cerrado.",
+   "legenda": "CASA DOIS. GOIÁS, JUNHO DE NOVENTA E UM. UM VELHO E UM NETO, NO MEIO DO CERRADO.",
+   "pausa_max": 0.3,
+   "tempo": 1.12
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 9.05,
+   "arquivo": "voz/elevenlabs/censo2/03.mp3",
+   "limite": 11.85,
+   "fala": "[polite, friendly] Boa tarde. Quantas pessoas moram aqui?",
+   "legenda": "BOA TARDE. QUANTAS PESSOAS MORAM AQUI?",
+   "pausa_max": 0.3
+  },
+  {
+   "personagem": "avo",
+   "inicio": 11.9,
+   "arquivo": "voz/elevenlabs/censo2/04-joaquim.mp3",
+   "limite": 14.4,
+   "fala": "[old man, simple, short] Dois. Eu e o menino.",
+   "legenda": "DOIS. EU E O MENINO.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 14.65,
+   "arquivo": "voz/elevenlabs/censo2/05.mp3",
+   "limite": 20.0,
+   "fala": "[calm] No quintal, tudo verde. Menos um pé de pequi. Seco, em pé, sem uma folha.",
+   "legenda": "NO QUINTAL, TUDO VERDE. MENOS UM PÉ DE PEQUI. *SECO, EM PÉ*, SEM UMA FOLHA.",
+   "pausa_max": 0.3,
+   "tempo": 1.15
+  },
+  {
+   "personagem": "avo",
+   "inicio": 20.1,
+   "arquivo": "voz/elevenlabs/censo2/06-joaquim.mp3",
+   "limite": 24.6,
+   "fala": "[low, serious warning] Depois que escurecer, não passa perto daquela árvore.",
+   "legenda": "DEPOIS QUE ESCURECER, *NÃO PASSA PERTO* DAQUELA ÁRVORE.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 25.05,
+   "arquivo": "voz/elevenlabs/censo2/07.mp3",
+   "limite": 31.0,
+   "fala": "[whispers] A lenda diz que ele bateu na própria mãe. Quando morreu, a terra cuspiu ele de volta.",
+   "legenda": "A LENDA DIZ QUE ELE BATEU NA PRÓPRIA MÃE. QUANDO MORREU, A TERRA *CUSPIU ELE DE VOLTA*.",
+   "pausa_max": 0.35,
+   "tempo": 1.05
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 31.1,
+   "arquivo": "voz/elevenlabs/censo2/08.mp3",
+   "limite": 37.4,
+   "fala": "[whispers, tense] Nem o céu, nem o inferno quiseram. Ele secou em pé. E espera quem chega perto.",
+   "legenda": "NEM O CÉU, NEM O INFERNO QUISERAM. ELE SECOU EM PÉ. E *ESPERA QUEM CHEGA PERTO*.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 37.55,
+   "arquivo": "voz/elevenlabs/censo2/09.mp3",
+   "limite": 40.9,
+   "fala": "[whispers] De madrugada, a cama do menino tava vazia.",
+   "legenda": "DE MADRUGADA, A CAMA DO MENINO TAVA *VAZIA*.",
+   "pausa_max": 0.3
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 41.0,
+   "arquivo": "voz/elevenlabs/censo2/10.mp3",
+   "limite": 46.4,
+   "fala": "[whispers, tense] Ele andava pro pé de pequi. Dormindo. E a grama ia secando atrás dele.",
+   "legenda": "ELE ANDAVA PRO PÉ DE PEQUI. DORMINDO. E A GRAMA IA *SECANDO* ATRÁS DELE.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "avo",
+   "inicio": 46.6,
+   "arquivo": "voz/elevenlabs/censo2/11-joaquim.mp3",
+   "limite": 48.9,
+   "fala": "[shouting, desperate] Bento! Volta!",
+   "legenda": "*BENTO! VOLTA!*"
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 49.05,
+   "arquivo": "voz/elevenlabs/censo2/12.mp3",
+   "limite": 54.5,
+   "fala": "[whispers, shaken] Eu puxei ele pelo braço. O tronco estalou. Como um pescoço virando.",
+   "legenda": "EU PUXEI ELE PELO BRAÇO. O TRONCO ESTALOU. *COMO UM PESCOÇO VIRANDO*.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 54.7,
+   "arquivo": "voz/elevenlabs/censo2/13.mp3",
+   "limite": 57.6,
+   "fala": "[quiet] De manhã, a trilha seca chegava até a porta.",
+   "legenda": "DE MANHÃ, A TRILHA SECA CHEGAVA *ATÉ A PORTA*.",
+   "pausa_max": 0.3
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 57.75,
+   "arquivo": "voz/elevenlabs/censo2/14.mp3",
+   "limite": 66.3,
+   "fala": "[quiet, uneasy] Eu contei dois. Mas na ficha... na minha letra... tinha mais uma linha. E dava pra ler o começo:",
+   "legenda": "EU CONTEI DOIS. MAS NA FICHA, NA MINHA LETRA, TINHA MAIS UMA LINHA. E DAVA PRA *LER O COMEÇO*:",
+   "pausa_max": 0.5
+  }
+ ]
+}

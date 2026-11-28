@@ -1,0 +1,36 @@
+{
+ "episodio": "Censo 1991 · Corpo Seco (teaser)",
+ "frames": 360,
+ "vozes": {
+  "narrador": "ElevenLabs · Antônio (Valdir) · eleven_v4",
+  "avo": "ElevenLabs · Sergio (Seu Joaquim) · eleven_v4"
+ },
+ "falas": [
+  {
+   "personagem": "narrador",
+   "inicio": 0.15,
+   "arquivo": "voz/elevenlabs/censo2/01.mp3",
+   "limite": 2.2,
+   "fala": "[whispers, frightened] Tinha um rosto no tronco.",
+   "legenda": "TINHA UM ROSTO NO *TRONCO*."
+  },
+  {
+   "personagem": "avo",
+   "inicio": 2.15,
+   "arquivo": "voz/elevenlabs/censo2/06-joaquim.mp3",
+   "limite": 6.0,
+   "fala": "[low, serious warning] Depois que escurecer, não passa perto daquela árvore.",
+   "legenda": "DEPOIS QUE ESCURECER, *NÃO PASSA PERTO* DAQUELA ÁRVORE.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 6.0,
+   "arquivo": "voz/elevenlabs/censo2/10.mp3",
+   "limite": 11.5,
+   "fala": "[whispers, tense] Ele andava pro pé de pequi. Dormindo. E a grama ia secando atrás dele.",
+   "legenda": "ELE ANDAVA PRO PÉ DE PEQUI. DORMINDO. E A GRAMA IA *SECANDO* ATRÁS DELE.",
+   "pausa_max": 0.4
+  }
+ ]
+}

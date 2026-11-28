@@ -1,0 +1,106 @@
+{
+ "episodio": "Censo 1991 · Corpo Seco",
+ "duracao": 70,
+ "efeitos": [
+  {
+   "arquivo": "../corredor/12-noite.mp3",
+   "trechos": [
+    [
+     0,
+     3
+    ],
+    [
+     25,
+     54.6
+    ]
+   ],
+   "volume": -23,
+   "fade": 0.4
+  },
+  {
+   "arquivo": "../valenca/03-casa-noite.mp3",
+   "trechos": [
+    [
+     37.5,
+     40.5
+    ]
+   ],
+   "volume": -24,
+   "fade": 0.3
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "trechos": [
+    [
+     0,
+     3
+    ]
+   ],
+   "volume": -17,
+   "fade": 0.1
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "trechos": [
+    [
+     41,
+     54
+    ]
+   ],
+   "volume": -15,
+   "fade": 0.5
+  },
+  {
+   "arquivo": "../corredor/02-zumbido.mp3",
+   "trechos": [
+    [
+     28,
+     37.5
+    ]
+   ],
+   "volume": -22,
+   "fade": 0.8
+  },
+  {
+   "arquivo": "../valenca/09-assoalho.mp3",
+   "inicio": 0.05,
+   "volume": -12
+  },
+  {
+   "arquivo": "../corredor/05-passos.mp3",
+   "trechos": [
+    [
+     40.6,
+     46.4
+    ]
+   ],
+   "volume": -20,
+   "fade": 0.3
+  },
+  {
+   "arquivo": "../corredor/13-respiracao.mp3",
+   "inicio": 49.0,
+   "volume": -12
+  },
+  {
+   "arquivo": "../valenca/09-assoalho.mp3",
+   "inicio": 51.9,
+   "volume": -5
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 52.0,
+   "volume": -8
+  },
+  {
+   "arquivo": "../corredor/08-susto.mp3",
+   "inicio": 52.05,
+   "volume": -17
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 61.6,
+   "volume": -16
+  }
+ ]
+}
