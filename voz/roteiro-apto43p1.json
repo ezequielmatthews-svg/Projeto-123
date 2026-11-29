@@ -1,0 +1,106 @@
+{
+ "episodio": "Fita Maldita · Prédio 42 · Apartamento 43 · Parte 1",
+ "frames": 1680,
+ "vozes": {
+  "narrador": "ElevenLabs · Antônio (narrador em 'você') · eleven_v4",
+  "coisa": "ElevenLabs · Edna E. (a falsa Célia) · eleven_v4 + efeito imitacao"
+ },
+ "falas": [
+  {
+   "personagem": "narrador",
+   "inicio": 0.2,
+   "arquivo": "voz/elevenlabs/apto43/01.mp3",
+   "limite": 4.6,
+   "fala": "[low, intimate, second person] Primeira noite no apartamento novo. Alguém passou isso por baixo da sua porta.",
+   "legenda": "PRIMEIRA NOITE NO APARTAMENTO NOVO. ALGUÉM PASSOU ISSO *POR BAIXO DA SUA PORTA*.",
+   "pausa_max": 0.3,
+   "tempo": 1.08
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 4.7,
+   "arquivo": "voz/elevenlabs/apto43/02.mp3",
+   "limite": 11.6,
+   "fala": "[calm, low] Você mora no quarenta e três. Entre o quarenta e dois, que tá vazio há anos... e o quarenta e quatro, da Dona Célia. Que nunca sai.",
+   "legenda": "VOCÊ MORA NO *43*. ENTRE O 42, QUE TÁ VAZIO HÁ ANOS... E O 44, DA DONA CÉLIA. QUE *NUNCA SAI*.",
+   "pausa_max": 0.4,
+   "tempo": 1.1
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 11.8,
+   "arquivo": "voz/elevenlabs/apto43/03.mp3",
+   "limite": 17.6,
+   "fala": "[low, uneasy] Atrás, mais uma linha. Você ainda não disse o seu nome pra ninguém do prédio.",
+   "legenda": "ATRÁS, MAIS UMA LINHA. VOCÊ AINDA NÃO DISSE *O SEU NOME* PRA NINGUÉM DO PRÉDIO.",
+   "pausa_max": 0.45
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 18.1,
+   "arquivo": "voz/elevenlabs/apto43/04.mp3",
+   "limite": 24.6,
+   "fala": "[whispers] O quarenta e dois bate primeiro. De dentro. Todo mundo aqui já sabe.",
+   "legenda": "O 42 BATE PRIMEIRO. *DE DENTRO*. TODO MUNDO AQUI JÁ SABE.",
+   "pausa_max": 0.5
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 25.1,
+   "arquivo": "voz/elevenlabs/apto43/05.mp3",
+   "limite": 26.95,
+   "fala": "[whispers, tense] Aí bate na sua.",
+   "legenda": "*AÍ BATE NA SUA.*"
+  },
+  {
+   "personagem": "coisa",
+   "inicio": 34.3,
+   "arquivo": "voz/elevenlabs/apto43/06-celia.mp3",
+   "limite": 39.5,
+   "fala": "[softly, too calm, behind a door] Abre, querido. É a Célia. A gente tá com frio.",
+   "legenda": "ABRE, QUERIDO. É A CÉLIA. *A GENTE TÁ COM FRIO.*",
+   "pausa_max": 0.5,
+   "efeito": "imitacao"
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 44.6,
+   "arquivo": "voz/elevenlabs/apto43/07.mp3",
+   "limite": 51.6,
+   "fala": "[whispers, slow] Só que a Dona Célia tá ali. Atrás do olho mágico dela. Olhando pra você.",
+   "legenda": "SÓ QUE A DONA CÉLIA TÁ ALI. ATRÁS DO OLHO MÁGICO DELA. *OLHANDO PRA VOCÊ*.",
+   "pausa_max": 0.5
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 52.4,
+   "arquivo": "voz/elevenlabs/apto43/08.mp3",
+   "limite": 56.0,
+   "fala": "[whispers] E ela fala o seu nome. Certinho.",
+   "legenda": "E ELA FALA *O SEU NOME*. CERTINHO."
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 62.3,
+   "arquivo": "voz/elevenlabs/apto43/09.mp3",
+   "limite": 67.6,
+   "fala": "[whispers, slow] Às três e dezessete, a maçaneta girou. Do lado de dentro,",
+   "legenda": "ÀS TRÊS E DEZESSETE, A MAÇANETA GIROU. *DO LADO DE DENTRO*,",
+   "pausa_max": 0.6
+  }
+ ],
+ "legendas_extra": [
+  {
+   "inicio": 19.45,
+   "fim": 21.0,
+   "legenda": "*TOC. TOC. TOC.*",
+   "personagem": "coisa"
+  },
+  {
+   "inicio": 26.95,
+   "fim": 28.6,
+   "legenda": "*TOC. TOC. TOC.*",
+   "personagem": "coisa"
+  }
+ ]
+}
