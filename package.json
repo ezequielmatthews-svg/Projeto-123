@@ -23,6 +23,7 @@
     "render:censo1": "node export/render.mjs --page terror/censo1.html --loops 1 --out out/censo1991-pisadeira.mp4",
     "render:censo2": "node export/render.mjs --page terror/censo2.html --loops 1 --out out/censo1991-corpo-seco.mp4",
     "render:censo2t": "node export/render.mjs --page terror/censo2t.html --loops 1 --out out/censo1991-corpo-seco-teaser.mp4",
+    "render:apto43p1": "node export/render.mjs --page terror/apto43p1.html --loops 1 --out out/apto43-parte1.mp4",
     "render:grimorio1": "node export/render.mjs --page terror/grimorio1.html --loops 1 --out out/grimorio-01-ofanim.mp4"
   },
   "dependencies": {
