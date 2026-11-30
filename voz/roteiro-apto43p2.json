@@ -1,0 +1,119 @@
+{
+ "episodio": "Fita Maldita · Prédio 42 · Apartamento 43 · Parte 2",
+ "frames": 1800,
+ "vozes": {
+  "narrador": "ElevenLabs · Antônio (narrador em 'você') · eleven_v4",
+  "coisa": "ElevenLabs · Edna E. (a falsa Célia) · eleven_v4 + efeito imitacao"
+ },
+ "falas": [
+  {
+   "personagem": "narrador",
+   "inicio": 0.2,
+   "arquivo": "voz/elevenlabs/apto43p2/01.mp3",
+   "limite": 4.3,
+   "fala": "[whispers, slow] Às três e dezessete, a maçaneta girou. Pra trancar.",
+   "legenda": "ÀS TRÊS E DEZESSETE, A MAÇANETA GIROU. *PRA TRANCAR*.",
+   "pausa_max": 0.4,
+   "tempo": 1.08
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 4.4,
+   "arquivo": "voz/elevenlabs/apto43p2/02.mp3",
+   "limite": 9.4,
+   "fala": "[whispers] Alguém do seu lado, no escuro, segurou a porta com você.",
+   "legenda": "ALGUÉM DO SEU LADO, NO ESCURO, *SEGUROU A PORTA* COM VOCÊ.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "coisa",
+   "inicio": 9.8,
+   "arquivo": "voz/elevenlabs/apto43p2/03-celia.mp3",
+   "limite": 13.4,
+   "fala": "[softly, hurt, behind a door] Querido... por que você trancou?",
+   "legenda": "QUERIDO... *POR QUE VOCÊ TRANCOU?*",
+   "pausa_max": 0.5,
+   "efeito": "imitacao"
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 13.7,
+   "arquivo": "voz/elevenlabs/apto43p2/04.mp3",
+   "limite": 20.8,
+   "fala": "[whispers, tense] Do lado de fora, as batidas viraram unhas. Devagar. Na altura do seu rosto.",
+   "legenda": "DO LADO DE FORA, AS BATIDAS VIRARAM *UNHAS*. DEVAGAR. NA ALTURA DO SEU ROSTO.",
+   "pausa_max": 0.45
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 21.1,
+   "arquivo": "voz/elevenlabs/apto43p2/05.mp3",
+   "limite": 26.9,
+   "fala": "[whispers] A corrente esticou sozinha. Como se uma mão que você não vê estivesse segurando.",
+   "legenda": "A CORRENTE ESTICOU SOZINHA. COMO SE UMA MÃO QUE VOCÊ *NÃO VÊ* ESTIVESSE SEGURANDO.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 27.2,
+   "arquivo": "voz/elevenlabs/apto43p2/06.mp3",
+   "limite": 33.0,
+   "fala": "[whispers, slow] E do seu lado... uma respiração. Mais baixa que a sua. Mais calma.",
+   "legenda": "E DO SEU LADO... UMA RESPIRAÇÃO. MAIS BAIXA QUE A SUA. *MAIS CALMA*.",
+   "pausa_max": 0.5
+  },
+  {
+   "personagem": "coisa",
+   "inicio": 33.3,
+   "arquivo": "voz/elevenlabs/apto43p2/07-celia.mp3",
+   "limite": 35.9,
+   "fala": "[softly, coaxing] Mateus... abre pra gente.",
+   "legenda": "*MATEUS... ABRE PRA GENTE.*",
+   "pausa_max": 0.5,
+   "efeito": "imitacao"
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 36.1,
+   "arquivo": "voz/elevenlabs/apto43p2/08.mp3",
+   "limite": 40.0,
+   "fala": "[whispers] Ela parou de chamar o seu nome. Chamou outro.",
+   "legenda": "ELA PAROU DE CHAMAR O SEU NOME. *CHAMOU OUTRO*.",
+   "pausa_max": 0.4
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 41.1,
+   "arquivo": "voz/elevenlabs/apto43p2/09.mp3",
+   "limite": 48.4,
+   "fala": "[whispers, slow] No quarenta e quatro, o olho da Dona Célia ia de uma porta pra outra. Ela via alguém que você não via.",
+   "legenda": "NO 44, O OLHO DA DONA CÉLIA IA DE UMA PORTA PRA OUTRA. *ELA VIA ALGUÉM* QUE VOCÊ NÃO VIA.",
+   "pausa_max": 0.45
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 56.2,
+   "arquivo": "voz/elevenlabs/apto43p2/10.mp3",
+   "limite": 59.4,
+   "fala": "[whispers] Às três e dezoito, parou tudo.",
+   "legenda": "ÀS TRÊS E DEZOITO, *PAROU TUDO*."
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 60.2,
+   "arquivo": "voz/elevenlabs/apto43p2/11.mp3",
+   "limite": 62.6,
+   "fala": "[quiet] De manhã, outro bilhete.",
+   "legenda": "DE MANHÃ, OUTRO BILHETE."
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 67.1,
+   "arquivo": "voz/elevenlabs/apto43p2/12.mp3",
+   "limite": 72.6,
+   "fala": "[quiet, uneasy] Desde então, toda noite, alguém do seu lado pergunta se você trancou a porta,",
+   "legenda": "DESDE ENTÃO, TODA NOITE, ALGUÉM DO SEU LADO PERGUNTA SE VOCÊ *TRANCOU A PORTA*,",
+   "pausa_max": 0.5
+  }
+ ]
+}

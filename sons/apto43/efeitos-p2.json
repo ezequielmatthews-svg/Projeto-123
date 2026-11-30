@@ -1,0 +1,112 @@
+{
+ "episodio": "Apartamento 43 · Parte 2",
+ "duracao": 75,
+ "efeitos": [
+  {
+   "arquivo": "../corredor/12-noite.mp3",
+   "trechos": [
+    [
+     0,
+     56
+    ]
+   ],
+   "volume": -25,
+   "fade": 0.5
+  },
+  {
+   "arquivo": "../corredor/04-macaneta.mp3",
+   "inicio": 0.2,
+   "volume": -4
+  },
+  {
+   "arquivo": "../corredor/13-respiracao.mp3",
+   "inicio": 2.9,
+   "volume": -11,
+   "pan": 0.4
+  },
+  {
+   "arquivo": "../corredor/13-respiracao.mp3",
+   "inicio": 27.5,
+   "volume": -11,
+   "pan": 0.4
+  },
+  {
+   "arquivo": "../corredor/13-respiracao.mp3",
+   "inicio": 47.1,
+   "volume": -11,
+   "pan": 0.4
+  },
+  {
+   "arquivo": "../valenca/11-unhas.mp3",
+   "trechos": [
+    [
+     13.5,
+     21
+    ],
+    [
+     51,
+     56
+    ]
+   ],
+   "volume": -8,
+   "fade": 0.2
+  },
+  {
+   "arquivo": "../corredor/02-zumbido.mp3",
+   "trechos": [
+    [
+     9.5,
+     13.5
+    ],
+    [
+     33,
+     37
+    ]
+   ],
+   "volume": -22,
+   "fade": 0.2
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "trechos": [
+    [
+     21,
+     46
+    ]
+   ],
+   "volume": -16,
+   "fade": 0.5
+  },
+  {
+   "arquivo": "../valenca/02-relogio.mp3",
+   "trechos": [
+    [
+     46,
+     56
+    ]
+   ],
+   "volume": -9,
+   "fade": 0.1
+  },
+  {
+   "arquivo": "../corredor/10-olho-magico.mp3",
+   "inicio": 36.9,
+   "volume": -12
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 56.0,
+   "volume": -14
+  },
+  {
+   "arquivo": "../valenca/04-caixa.mp3",
+   "inicio": 60.2,
+   "volume": -16
+  },
+  {
+   "arquivo": "../corredor/08-susto.mp3",
+   "inicio": 72.0,
+   "volume": -15
+  }
+ ]
+}
