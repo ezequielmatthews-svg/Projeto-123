@@ -9,7 +9,7 @@ const VAL_TALK = [[37.2, 39.8]];
 const VOLTAS = [20.6, 22.9, 25.1, 27.4, 30.2, 33.6, 37.1];
 const voltaN = t => VOLTAS.filter(v => t >= v).length;
 const RAIMUNDA = { skin: '#8e5e40', skinSh: '#6e4630', hair: '#151010', hairSh: '#0a0707', style: 'bun', shirt: '#3c4a3e', shirtSh: '#2a362c', old: 0 };
-const ZE = { skin: '#9a6a4a', skinSh: '#7a4e34', hair: '#141010', hairSh: '#0a0707', style: 'kid', kid: 1, shirt: '#8a8478', shirtSh: '#6a645a' };
+const ZEZINHO = { skin: '#9a6a4a', skinSh: '#7a4e34', hair: '#141010', hairSh: '#0a0707', style: 'kid', kid: 1, shirt: '#8a8478', shirtSh: '#6a645a' };
 const VELHA = { skin: '#8a6a56', skinSh: '#6a4e3e', hair: '#d8d2c8', hairSh: '#aaa498', style: 'white', shirt: '#2e2a30', shirtSh: '#1e1a20', shawl: '#3a3438', shawlSh: '#2a2428', old: 1 };
 function lenco(B, id, glow) {   // o lenço vermelho na cabeça da velha (cor de destaque)
   const H = B.t(0, -50);
@@ -78,13 +78,13 @@ function drawPortaRio(d, f, o, pass) {
     for (let i = 0; i < 22; i++) stroke([[-80 + i * 34, -80], [-80 + i * 34, 480]], 1, 3800 + i, 'rgba(30,20,14,.45)', .3);
     cel(dn([[150, 20], [400, 20], [400, 470], [150, 470]], 12), '#0e0b0a', null, 3820, { lw: 2.6 });   // o vão escuro
     if (o.hidden && t >= 10.6 && t < 11.25) {   // ela, sentada lá no fundo
-      const V = new M().t(352, 210).s(.42); c.save(); c.globalAlpha = .55; bust(V, Object.assign({}, VELHA, { d, eye: 1, look: -.4 }), 3830); lenco(V, 3880); c.restore();
+      const V = new M().t(352, 210).s(.42); c.save(); c.globalAlpha = .38; bust(V, Object.assign({}, VELHA, { d, eye: 1, look: -.4 }), 3830); lenco(V, 3880); c.restore();
     }
     bust(new M().t(250, 290).s(1.15), Object.assign({}, RAIMUNDA, { d, talk: talkingIn(d, RAI_TALK), look: .5, lookY: .1 }), 3900);
-    bust(new M().t(345, 340).s(.78), Object.assign({}, ZE, { d, look: -1, lookY: -.2 }), 3950);
+    bust(new M().t(345, 340).s(.78), Object.assign({}, ZEZINHO, { d, look: -1, lookY: -.2 }), 3950);
   } else if (pass === 'light') {
     litW(200, -40, 520, 'rgba(220,226,232,.2)');
-  } else if (o.hidden && t >= 10.6 && t < 11.25) { const V = new M().t(352, 210).s(.42); c.save(); c.globalAlpha = .5; lenco(V, 3880, 1); c.restore(); }
+  } else if (o.hidden && t >= 10.6 && t < 11.25) { const V = new M().t(352, 210).s(.42); c.save(); c.globalAlpha = .35; lenco(V, 3880, 1); c.restore(); }
 }
 
 // 3) dentro da casa: Raimunda pendurando a rede / falando
@@ -110,7 +110,7 @@ function drawRedeNoite(d, f, o, pass) {
     // a sombra do pássaro passando na parede (cada volta, mais baixa)
     const last = VOLTAS[Math.max(0, n - 1)], ph = n ? s43c((t - last) / 1.8) : 0;
     if (n && ph < 1) { const y = lerp(40, 260, (n - 1) / 6), x = lerp(-120, 680, ph); c.save(); c.globalAlpha = .55; passaro(new M().t(x, y).s(1.4), d, 4130, 1); c.restore(); }
-    if (o.raimunda) { rede(new M().t(330, 250).s(1), '#5a3226', 4140); bust(new M().t(330, 250).s(.9).r(-1.45), Object.assign({}, RAIMUNDA, { d, eye: 1.1, talk: Math.sin(d * .6) > .2 }), 4150); }
+    if (o.raimunda) { bust(new M().t(300, 300).s(1.15), Object.assign({}, RAIMUNDA, { d, eye: 1.15, look: .3, lookY: -.6, talk: Math.sin(d * .6) > .2 }), 4150); rede(new M().t(300, 330).s(1.1), '#5a3226', 4140); }
     else { rede(new M().t(270, 310).s(1.15), '#7a3a2c', 4160); valdirDeitado(new M().t(200, 300).s(.5), d, { eye: 1.3, sweat: 1 }); }
     // penas caindo
     if (o.penas) for (let i = 0; i < 8; i++) { const k = ((t * .25 + h2(i, 7)) % 1); pena(40 + h2(i, 2) * 460, -60 + k * 520, 1.2, Math.sin(t * 2 + i) * .8, 4170 + i * 2); }
@@ -165,7 +165,7 @@ function drawManha(d, f, o, pass) {
     for (let i = 0; i < 6; i++) { const p = V.p(-40 + i * 16, 60 + (i % 2) * 8); c.fillStyle = 'rgba(160,190,220,.6)'; c.fillRect(p[0], p[1], 1.6, 6); }   // pingando
     if (o.cafe) { cel(dn([[330, 300], [380, 300], [374, 340], [336, 340]], 6), '#e8e2d4', '#c8c0aa', 4580, { sh: 2 }); cel(circ(355, 300, 26, 7, 10), '#3a2416', null, 4581, { lw: 1.2 });   // a xícara
       cel(dn([[400, 250], [500, 240], [510, 380], [410, 390]], 8), '#8a6a44', '#6a5032', 4582, { sh: 3 }); rect(412, 262, 86, 112, '#efe9d8'); }   // a prancheta dele
-    if (o.ze) { const Z = new M().t(430, 380).s(.9); bust(Z, Object.assign({}, ZE, { d, talk: talkingIn(d, ZE_TALK), eye: 1.2, look: -1 }), 4600); }
+    if (o.ze) { const Z = new M().t(430, 380).s(.9); bust(Z, Object.assign({}, ZEZINHO, { d, talk: talkingIn(d, ZE_TALK), eye: 1.2, look: -1 }), 4600); }
   } else if (pass === 'light') {
     litW(o.cafe ? 300 : 270, o.cafe ? 120 : -20, 520, 'rgba(225,228,232,.28)');
   } else { c.save(); lenco(V, 4560, 1); c.restore(); if (o.flash) { /* o soco de zoom vem da câmera */ } }
