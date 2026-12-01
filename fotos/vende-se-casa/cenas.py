@@ -62,6 +62,7 @@ def madeira_mat(nome, cor, rough=.5, escala=6.0):
 def caixa(nome, loc, dim, m, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
     o = bpy.context.object; o.name = nome; o.scale = dim
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)   # texturas em metros
     o.data.materials.append(m); return o
 
 
@@ -197,40 +198,155 @@ elif CENA == 'contrato':
     luz('AREA', (.8, -.6, .9), 6, (.6, .7, 1), .8, alvo=(0, 0, 0))
     camera((.05, -.55, .62), (-.02, .02, 0), 40)
 elif CENA == 'fachada':
-    bg.inputs['Color'].default_value = (.5, .54, .6, 1); bg.inputs['Strength'].default_value = .7
-    chao = mat('calcada', (.5, .49, .47, 1), .9, ruido=.4, escala=12)
-    caixa('calcada', (0, -1, -.05), (14, 6, .1), chao)
-    caixa('rua', (0, -5, -.1), (14, 4, .1), mat('asfalto', (.12, .12, .13, 1), .9, ruido=.3, escala=20))
-    reboco = mat('reboco', (.74, .68, .55, 1), .95, ruido=.55, escala=2.5)
-    caixa('casa', (0, 2.5, 1.6), (8, 5, 3.2), reboco)
-    # telhado de duas águas
-    telha = mat('telha', (.48, .22, .14, 1), .7, ruido=.35, escala=25)
-    caixa('telhaE', (-2.1, 2.5, 3.75), (4.6, 5.6, .12), telha, rot=(0, math.radians(-24), 0))
-    caixa('telhaD', (2.1, 2.5, 3.75), (4.6, 5.6, .12), telha, rot=(0, math.radians(24), 0))
-    me = bpy.data.meshes.new('oitao'); me.from_pydata([(-4, -.01, 3.2), (4, -.01, 3.2), (0, -.01, 4.62), (-4, 5, 3.2), (4, 5, 3.2), (0, 5, 4.62)], [], [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)])
-    ob = bpy.data.objects.new('oitao', me); sc.collection.objects.link(ob); me.materials.append(reboco)
-    madeira = mat('portaf', (.3, .2, .13, 1), .6, ruido=.3, escala=20)
-    caixa('porta', (-.9, -.01, 1.05), (.95, .06, 2.1), madeira)
-    vidro = mat('vidro', (.02, .025, .03, 1), .08)
-    for x in (1.4, 3.0):   # janelas escuras com grade
-        caixa('jan', (x, -.01, 1.7), (1.1, .05, 1.1), vidro)
-        for k in range(5): caixa('grade', (x - .44 + k * .22, -.06, 1.7), (.02, .02, 1.12), mat('ferro', (.08, .08, .08, 1), .5, metal=.6))
-    caixa('janE', (-2.8, -.01, 1.7), (1.0, .05, 1.0), vidro)
-    # muro baixo e portão
-    muro = mat('muro', (.72, .7, .66, 1), .95, ruido=.5, escala=5)
-    caixa('muroE', (-2.7, -2.4, .6), (2.6, .2, 1.2), muro); caixa('muroD', (2.7, -2.4, .6), (2.6, .2, 1.2), muro)
-    ferro = mat('ferro2', (.1, .1, .1, 1), .5, metal=.5)
-    for k in range(14): caixa('portao', (-1.3 + k * .2, -2.4, .8), (.025, .025, 1.6), ferro)
-    caixa('portaoT', (0, -2.4, 1.58), (2.8, .04, .04), ferro)
-    # placa VENDE-SE presa no portão
-    placa = mat('placa', (.95, .93, .88, 1), .5)
-    caixa('placa', (.7, -2.48, 1.1), (.9, .02, .55), placa)
-    verm = mat('verm', (.75, .06, .05, 1), .5)
-    texto('VENDE-SE', (.7, -2.5, 1.17), .17, verm)
-    texto('TRATAR NO LOCAL', (.7, -2.5, .97), .075, mat('pt', (.1, .1, .1, 1), .6))
-    luz('SUN', (0, -5, 8), 1.3, (1, .85, .7))
-    sol = bpy.context.object; sol.rotation_euler = (math.radians(50), 0, math.radians(-35)); sol.data.angle = math.radians(8)
-    camera((1.6, -7.5, 1.55), (0.2, 0, 1.45), 30)
+    # rua de bairro de periferia, fim de tarde: a casa 117 (térrea, muro alto, laje com caixa d'água),
+    # o bar no sobrado de tijolo à esquerda, a casa amarela de telha de fibrocimento à direita, poste e fios
+    import random; random.seed(7)
+    nt = world.node_tree; sky = nt.nodes.new('ShaderNodeTexSky'); sky.sky_type = 'NISHITA'
+    sky.sun_elevation = math.radians(9); sky.sun_rotation = math.radians(250); sky.air_density = 1.6; sky.dust_density = 3.0
+    nt.links.new(sky.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = .18
+
+    def pintada(nome, cor, umid=.45, escala=3.0, rough=.92):
+        m = bpy.data.materials.new(nome); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']
+        tc = t.nodes.new('ShaderNodeTexCoord'); sep = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Object'], sep.inputs[0])
+        # umidade subindo do chão + sujeira escorrida
+        mr = t.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -.5; mr.inputs['From Max'].default_value = -.15
+        t.links.new(sep.outputs['Z'], mr.inputs['Value'])
+        n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = escala; n.inputs['Detail'].default_value = 10
+        n2 = t.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 40; n2.inputs['Detail'].default_value = 6
+        mx = t.nodes.new('ShaderNodeMath'); mx.operation = 'MULTIPLY'; t.links.new(mr.outputs[0], mx.inputs[0]); t.links.new(n.outputs['Fac'], mx.inputs[1])
+        r = t.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .12; r.color_ramp.elements[1].position = .55
+        r.color_ramp.elements[0].color = tuple(c * (1 - umid) for c in cor[:3]) + (1,); r.color_ramp.elements[1].color = cor
+        t.links.new(mx.outputs[0], r.inputs['Fac']); t.links.new(r.outputs['Color'], b.inputs['Base Color'])
+        bm = t.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = .12; t.links.new(n2.outputs['Fac'], bm.inputs['Height']); t.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+        b.inputs['Roughness'].default_value = rough
+        return m
+
+    def tijolo():
+        m = bpy.data.materials.new('tijolo'); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']
+        tc = t.nodes.new('ShaderNodeTexCoord'); br = t.nodes.new('ShaderNodeTexBrick')
+        sx = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Object'], sx.inputs[0]); ad = t.nodes.new('ShaderNodeMath'); t.links.new(sx.outputs['X'], ad.inputs[0]); t.links.new(sx.outputs['Y'], ad.inputs[1])
+        cb = t.nodes.new('ShaderNodeCombineXYZ'); t.links.new(ad.outputs[0], cb.inputs['X']); t.links.new(sx.outputs['Z'], cb.inputs['Y']); t.links.new(cb.outputs[0], br.inputs['Vector'])
+        br.inputs['Color1'].default_value = (.58, .27, .15, 1); br.inputs['Color2'].default_value = (.47, .21, .12, 1); br.inputs['Mortar'].default_value = (.62, .6, .55, 1)
+        br.inputs['Scale'].default_value = 1.0; br.inputs['Mortar Size'].default_value = .012; br.inputs['Brick Width'].default_value = .29; br.inputs['Row Height'].default_value = .19
+        t.links.new(br.outputs['Color'], b.inputs['Base Color'])
+        bm = t.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = .5; bm.invert = True; t.links.new(br.outputs['Fac'], bm.inputs['Height']); t.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+        b.inputs['Roughness'].default_value = .95; return m
+
+    def ondulado(nome, cor, escala=14, rough=.7, metal=0.0, eixo='X'):
+        m = bpy.data.materials.new(nome); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']
+        tc = t.nodes.new('ShaderNodeTexCoord'); w = t.nodes.new('ShaderNodeTexWave'); w.bands_direction = eixo; w.inputs['Scale'].default_value = escala
+        t.links.new(tc.outputs['Object'], w.inputs['Vector'])
+        n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 6
+        r = t.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = tuple(c * .55 for c in cor[:3]) + (1,); r.color_ramp.elements[1].color = cor
+        t.links.new(n.outputs['Fac'], r.inputs['Fac']); t.links.new(r.outputs['Color'], b.inputs['Base Color'])
+        bm = t.nodes.new('ShaderNodeBump'); bm.inputs['Strength'].default_value = .6; t.links.new(w.outputs['Fac'], bm.inputs['Height']); t.links.new(bm.outputs['Normal'], b.inputs['Normal'])
+        b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal; return m
+
+    def fio(pts, esp=.007):
+        cd = bpy.data.curves.new('fio', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = esp
+        sp = cd.splines.new('NURBS'); sp.points.add(len(pts) - 1)
+        for i, p in enumerate(pts): sp.points[i].co = (*p, 1)
+        sp.use_endpoint_u = True; sp.order_u = 3
+        o = bpy.data.objects.new('fio', cd); sc.collection.objects.link(o); cd.materials.append(preto); return o
+
+    def queda(a, b, sag=.5):
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 - sag)
+        return fio([a, mid, b])
+
+    preto = mat('preto', (.02, .02, .02, 1), .5)
+    concreto = mat('concreto', (.55, .54, .5, 1), .95, ruido=.45, escala=9)
+    chapisco = mat('chapisco', (.6, .58, .54, 1), .98, ruido=.5, escala=30)
+    ferrugem = mat('ferrug', (.35, .16, .08, 1), .9, ruido=.4, escala=12)
+    ferro = mat('ferro', (.12, .12, .12, 1), .55, metal=.4)
+    vidro = mat('vidro', (.03, .035, .04, 1), .1)
+    vergalhao = mat('verga', (.3, .17, .1, 1), .7, metal=.5)
+
+    # chão: asfalto remendado, meio-fio, calçada quebrada
+    asf = mat('asfalto', (.11, .11, .115, 1), .88, ruido=.45, escala=6)
+    caixa('rua', (0, -6, -.05), (40, 9, .1), asf)
+    caixa('remendo', (2.5, -4.2, -.002), (2.2, 1.4, .01), mat('remendo', (.07, .07, .075, 1), .8))
+    caixa('guia', (0, -1.75, .03), (40, .15, .2), concreto)
+    caixa('calcada', (0, -.9, .05), (40, 1.6, .1), mat('calc', (.5, .49, .46, 1), .95, ruido=.55, escala=4))
+    for k in range(40):   # mato nas frestas e na beira do muro
+        x = random.uniform(-12, 12); y = random.choice([random.uniform(-.15, -.02), random.uniform(-1.6, -1.5)])
+        bpy.ops.mesh.primitive_cone_add(vertices=5, radius1=random.uniform(.04, .1), depth=random.uniform(.1, .35), location=(x, y, .15))
+        o = bpy.context.object; o.rotation_euler = (random.uniform(-.3, .3), random.uniform(-.3, .3), 0)
+        o.data.materials.append(mat('mato', (random.uniform(.12, .2), random.uniform(.22, .32), .06, 1), .8))
+
+    # ---- casa 117 (centro): muro alto chapiscado pintado, portão de chapa da garagem, portãozinho de grade
+    verde = pintada('verde', (.3, .6, .5, 1))
+    caixa('muro117a', (-1.9, 0, 1.0), (3.2, .18, 2.0), verde)     # parte do muro à esquerda do portão social
+    caixa('muro117b', (2.95, 0, 1.0), (1.1, .18, 2.0), verde)
+    caixa('pilar', (1.95, 0, 1.05), (.25, .24, 2.1), verde)
+    # portão basculante de chapa, branco descascando com ferrugem
+    caixa('portao', (-1.9, -.1, 1.0), (2.9, .05, 1.85), ondulado('chapa', (.36, .14, .1, 1), 22, .55, .2, 'X'))
+    for k in range(6): caixa('ferrugem', (-3.1 + k * .48, -.13, .15 + random.uniform(0, .2)), (random.uniform(.1, .3), .01, random.uniform(.1, .35)), ferrugem)
+    # portão social de grade
+    for k in range(9): caixa('grade', (.25 + k * .17, -.05, .95), (.022, .022, 1.85), ferro)
+    for z in (.1, 1.0, 1.85): caixa('gradeH', (.93, -.05, z), (1.45, .03, .03), ferro)
+    caixa('fundoPortao', (.93, .9, 1.0), (1.4, .05, 2.0), pintada('sombra', (.2, .22, .2, 1)))
+    # casa térrea atrás do muro: janela com grade e laje
+    caixa('casa117', (0, 4.0, 1.5), (7.0, 7.6, 3.0), verde)
+    caixa('janela', (-1.2, .18, 2.35), (1.2, .04, .8), vidro)
+    for k in range(6): caixa('gj', (-1.7 + k * .2, .14, 2.35), (.02, .02, .82), ferro)
+    caixa('laje', (0, 4.0, 3.08), (7.1, 7.7, .16), concreto)
+    for x in (-3.4, 3.4):   # ferros pra cima, esperando o segundo andar
+        for d in (-.06, .06):
+            cil('verg', (x + d, .3, 3.5), .006, .8, vergalhao)
+    cil('caixadagua', (1.6, 2.5, 3.6), .55, .9, mat('fortlev', (.12, .3, .75, 1), .45), v=48)
+    cil('tampa', (1.6, 2.5, 4.07), .57, .06, mat('tampa', (.1, .26, .66, 1), .45), v=48)
+    # placa VENDE-SE amarrada na grade e o número pintado no muro
+    caixa('placa', (.95, -.1, 1.25), (.9, .015, .55), mat('placa', (.95, .94, .9, 1), .5))
+    verm = mat('verm', (.78, .05, .04, 1), .45)
+    texto('VENDE-SE', (.95, -.12, 1.33), .2, verm)
+    texto('TRATAR NO LOCAL', (.95, -.12, 1.08), .075, mat('pt', (.08, .08, .08, 1), .6))
+    texto('117', (2.95, -.1, 1.45), .36, mat('num', (.1, .1, .12, 1), .6))
+
+    # ---- vizinho da esquerda: sobrado de tijolo aparente, bar embaixo com porta de enrolar
+    tij = tijolo()
+    caixa('sobrado', (-7.3, 2.5, 2.9), (4.4, 5.0, 5.8), tij)
+    caixa('vigaT', (-7.3, -.01, 2.9), (4.45, .04, .22), concreto)
+    caixa('enrolar', (-7.9, -.02, 1.2), (2.6, .04, 2.4), ondulado('aco', (.5, .52, .54, 1), 30, .45, .6, 'Z'))
+    caixa('barpintura', (-7.3, -.03, 2.55), (4.3, .02, .4), mat('faixa', (.85, .7, .15, 1), .8))
+    texto('BAR DO NENÊ', (-7.3, -.05, 2.45), .24, mat('ltr', (.6, .05, .05, 1), .6))
+    caixa('portinha', (-5.8, -.02, 1.05), (.8, .04, 2.1), mat('portinha', (.08, .08, .09, 1), .5))
+    for x in (-8.6, -6.6):
+        caixa('jan2', (x, -.02, 4.3), (1.0, .04, 1.0), vidro)   # janela sem esquadria ainda
+    caixa('laje2', (-7.3, 2.5, 5.86), (4.5, 5.1, .14), concreto)
+    for x in (-9.4, -5.2): cil('verg2', (x, .1, 6.3), .006, .8, vergalhao)
+    for k, c in enumerate([(.8, .2, .2, 1), (.2, .4, .8, 1), (.95, .9, .8, 1), (.9, .7, .1, 1)]):   # roupa no varal da laje
+        caixa('roupa', (-8.6 + k * .6, .5, 6.25), (.4, .02, .5), mat('roupa%d' % k, c, .9), rot=(0, 0, .05 * k))
+    fio([(-9.3, .5, 6.55), (-7.3, .5, 6.45), (-5.4, .5, 6.55)], .004)
+    cil('cerveja', (-4.9, -.4, .55), .3, .9, mat('engr', (.12, .3, .1, 1), .6))   # engradado (simplificado) na calçada
+
+    # ---- vizinho da direita: casa amarela, muro baixo com grade, telhado de fibrocimento, parabólica
+    amarela = pintada('amarela', (.9, .68, .2, 1), .4)
+    caixa('murob', (6.4, 0, .5), (4.6, .18, 1.0), amarela)
+    for k in range(22): caixa('gradeb', (4.25 + k * .2, 0, 1.45), (.02, .02, .9), ferro)
+    caixa('gradebT', (6.4, 0, 1.9), (4.6, .03, .03), ferro)
+    caixa('casaAm', (6.4, 3.5, 1.4), (4.6, 4.5, 2.8), amarela)
+    caixa('janAm', (6.0, 1.24, 1.6), (1.3, .04, 1.0), vidro)
+    caixa('portaAm', (7.6, 1.24, 1.05), (.85, .04, 2.1), mat('portaAm', (.35, .2, .1, 1), .6))
+    caixa('telhado', (6.4, 3.2, 3.15), (5.0, 5.3, .05), ondulado('fibro', (.55, .56, .55, 1), 18, .85, 0, 'X'), rot=(math.radians(-8), 0, 0))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.45, location=(5.0, 2.6, 3.9)); pr = bpy.context.object
+    pr.scale = (1, .25, 1); pr.rotation_euler = (math.radians(20), 0, math.radians(-15)); pr.data.materials.append(mat('parab', (.75, .75, .72, 1), .4, metal=.3))
+
+    # ---- vizinho mais à direita (só um pedaço): casa rosa
+    caixa('rosa', (11.2, 2.0, 1.6), (4.8, 4.5, 3.2), pintada('rosa', (.78, .5, .5, 1)))
+
+    # ---- poste de concreto, transformador e a fiação
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=.16, radius2=.09, depth=9, location=(-3.3, -1.45, 4.5)); bpy.context.object.data.materials.append(concreto)
+    caixa('cruzeta', (-3.3, -1.45, 8.3), (1.6, .1, .1), concreto)
+    cil('trafo', (-3.3, -1.2, 7.2), .32, .8, mat('trafo', (.4, .42, .42, 1), .5, metal=.5))
+    for dz, sag in ((8.35, .45), (8.1, .5), (7.6, .6), (6.9, .7)):
+        queda((-3.3, -1.45, dz), (14, -1.5, dz - .3), sag); queda((-3.3, -1.45, dz), (-16, -1.4, dz - .2), sag * .8)
+    for x in (-1.0, -6.0, 5.5):   # ramais caindo pras casas
+        queda((-3.3, -1.45, 7.4), (x, .1, 2.9 if x != -6.0 else 5.4), .35)
+    queda((-3.3, -1.45, 6.0), (16, -12, 6.5), 1.0)   # um fio cruzando a rua
+
+    luz('SUN', (0, -5, 8), 5.5, (1, .76, .52))
+    sol = bpy.context.object; sol.rotation_euler = (math.radians(81), 0, math.radians(-115)); sol.data.angle = math.radians(1.5)
+    camera((.4, -7.6, 1.6), (-.6, 0, 2.9), 22)
 
 bpy.ops.render.render(write_still=True)
 print('OK', sc.render.filepath)
