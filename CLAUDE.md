@@ -13,6 +13,7 @@ Canal de terror no TikTok (@fitamaldita1989). Séries: Prédio 42 e Censo 1991 (
 - Tensão em vez de susto; detalhe sensorial; final ambíguo; a última frase termina em vírgula ou dois-pontos.
 - Lendas sempre com "a lenda diz" / "contam que"; sem gore; sem zombar de religião; entidades afro-brasileiras nunca como monstro; seres indígenas como guardiões.
 - Prédio 42: quem é de fora diz "a gente"; só a Dona Célia vê o Mateus.
+- Censo 1991 (ficha): todo campo e coluna da ficha vale para todos os moradores e aparece já na primeira vez que a ficha é mostrada. O detalhe estranho (a linha a mais) sempre usa um campo que já existe para todos, nunca um rótulo novo só para ele. O layout da ficha é o mesmo em todas as casas.
 - Passar falas e legendas pela skill `humanizer` antes de gerar as vozes.
 - Fluxo: roteiro → animação muda → aprovação → vozes (ElevenLabs, uma tentativa por fala, avisar o custo antes) → sons → MP4.
 - Antes de entregar um MP4, rodar `python3 scripts/checar_mp4.py <mp4> --duracao N [--preto-ok a-b]` e só entregar se APROVADO.

@@ -11,11 +11,26 @@ const voltaN = t => VOLTAS.filter(v => t >= v).length;
 const RAIMUNDA = { skin: '#8e5e40', skinSh: '#6e4630', hair: '#151010', hairSh: '#0a0707', style: 'bun', shirt: '#3c4a3e', shirtSh: '#2a362c', old: 0 };
 const ZEZINHO = { skin: '#9a6a4a', skinSh: '#7a4e34', hair: '#141010', hairSh: '#0a0707', style: 'kid', kid: 1, shirt: '#8a8478', shirtSh: '#6a645a' };
 const VELHA = { skin: '#8a6a56', skinSh: '#6a4e3e', hair: '#d8d2c8', hairSh: '#aaa498', style: 'white', shirt: '#2e2a30', shirtSh: '#1e1a20', shawl: '#3a3438', shawlSh: '#2a2428', old: 1 };
-function lenco(B, id, glow) {   // o lenço vermelho na cabeça da velha (cor de destaque)
+function lenco(B, id, glow) {   // lenço de pano amarrado embaixo do queixo (cor de destaque)
   const H = B.t(0, -50);
-  const P = H.map(dn([[-36, -6], [-32, -36], [-14, -48], [14, -48], [32, -36], [36, -6], [30, 20], [22, -18], [0, -30], [-22, -18], [-30, 20]], 6));
-  if (glow) { c.save(); c.fillStyle = 'rgba(176,24,36,.92)'; trace(c, P, true); c.fill(); c.restore(); }
-  else cel(P, '#8e1a26', '#5e1018', id, { sh: 3 });
+  const cap = H.map(dn([[-34, 8], [-36, -14], [-30, -34], [-14, -46], [6, -48], [24, -42], [34, -26], [36, -4], [33, 14], [27, -6], [24, -24], [10, -33], [-8, -34], [-22, -26], [-28, -8], [-29, 12]], 5));
+  const lap = H.map(dn([[-30, 10], [-18, 30], [-4, 36], [-10, 26], [-22, 14]], 4));            // a aba que desce do lado do rosto até o nó
+  const lap2 = H.map(dn([[30, 10], [18, 30], [4, 36], [10, 26], [22, 14]], 4));
+  const knot = H.map(circ(0, 38, 7, 5, 8));
+  const tail1 = H.map(dn([[-2, 40], [-12, 58], [-6, 60], [2, 44]], 4)), tail2 = H.map(dn([[2, 40], [14, 56], [8, 59], [-1, 44]], 4));
+  if (glow) {   // a cor por cima do cinza, com as dobras mais escuras
+    c.save();
+    [[cap, 'rgba(168,26,36,.9)'], [lap, 'rgba(150,22,32,.9)'], [lap2, 'rgba(150,22,32,.9)'], [tail1, 'rgba(140,20,30,.9)'], [tail2, 'rgba(140,20,30,.9)'], [knot, 'rgba(120,16,26,.95)']].forEach(([P, col]) => { c.fillStyle = col; trace(c, P, true); c.fill(); });
+    c.strokeStyle = 'rgba(70,6,12,.75)'; c.lineWidth = 1.4 * ZK;   // dobras do pano
+    [[[8, -44], [18, -38], [26, -30]], [[-20, -42], [-28, -32]], [[30, -24], [33, -8], [32, 8]], [[-31, -20], [-33, -4], [-31, 10]], [[-6, -46], [4, -44]]].forEach(L => { trace(c, H.map(L), false); c.stroke(); });
+    c.fillStyle = 'rgba(240,210,170,.55)';   // estampa miúda de bolinhas
+    for (let i = 0; i < 26; i++) { const x = -28 + h2(i, 91) * 58, y = -44 + h2(i, 92) * 44; if (Math.hypot(x / 34, (y + 14) / 32) > 1 || (Math.abs(x) < 25 && y > -32)) continue; const p = H.p(x, y); c.beginPath(); c.arc(p[0], p[1], 1.1, 0, 7); c.fill(); }
+    c.restore();
+  } else {
+    cel(cap, '#8e1a26', '#5e1018', id, { sh: 4 }); cel(lap, '#7e1622', null, id + 1, { lw: 1.4 }); cel(lap2, '#7e1622', null, id + 2, { lw: 1.4 });
+    cel(tail1, '#741420', null, id + 3, { lw: 1.2 }); cel(tail2, '#741420', null, id + 4, { lw: 1.2 }); cel(knot, '#64101a', null, id + 5, { lw: 1.4 });
+    stroke(H.map([[-26, -24], [-14, -30], [0, -31], [14, -30], [24, -24]]), 2.6, id + 6, 'rgba(216,210,200,.9)');   // a franja de cabelo branco aparecendo
+  }
 }
 function pena(x, y, s, a, id) {   // pena preta
   c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
