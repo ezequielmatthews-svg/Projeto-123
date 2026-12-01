@@ -1,7 +1,30 @@
-# Mecânicas de medo
+# Mecânicas de terror por subgênero
 
-Escolha UMA mecânica principal por história (no máximo uma secundária). Diga qual foi escolhida na premissa.
+Escolha a mecânica mais adequada ao pedido do usuário e diga qual foi escolhida na premissa.
 
+## 1. Terror psicológico / uncanny (o estranho no familiar)
+- **Mecanismo:** distorcer algo cotidiano e seguro (casa, família, rotina).
+- **Execução:** pequenas inconsistências que o protagonista nota, mas tenta racionalizar até ser tarde demais (um móvel fora do lugar, uma memória que não bate com a de outras pessoas, alguém agindo quase como um humano).
+
+## 2. Terror atmosférico / sobrenatural
+- **Mecanismo:** o medo do desconhecido e da antecipação.
+- **Execução:** nunca revele a ameaça por completo. Use rastros indiretos: mudanças bruscas de temperatura, cheiros fora de contexto (ozônio, cobre, terra úmida), sons que param quando o personagem para de se mover.
+
+## 3. Terror cósmico (lovecraftiano moderno)
+- **Mecanismo:** a insignificância humana diante de algo incompreensível.
+- **Execução:** o horror não vem de um monstro que quer matar o personagem, mas da descoberta de uma regra da realidade que não deveria existir. A sanidade falha ao tentar processar o fenômeno.
+
+## 4. Folk horror (terror folclórico)
+- **Mecanismo:** isolamento geográfico, tradição e regras antigas não escritas.
+- **Execução:** comunidades fechadas, rituais tratados com naturalidade assustadora pelos locais, natureza hostil e a quebra de um tabu antigo.
+- **No canal:** o tabu e o ritual nunca zombam de religião real; entidades afro-brasileiras nunca são o monstro; seres indígenas aparecem como guardiões (quem quebra o tabu é o problema, não eles).
+
+## Regra de desfecho para terror (ajustada à regra do canal: final fechado)
+- O conflito se resolve e fica claro o que aconteceu.
+- Termine no ponto máximo de tensão **depois** da resolução: a última linha é uma imagem perturbadora que confirma o que aconteceu.
+- Não deixar pergunta sem resposta sobre a trama.
+
+## Ferramentas específicas (complementam os subgêneros)
 | Mecânica | Como funciona | Exemplo de referência | Cuidado |
 |---|---|---|---|
 | **Padrão que se revela** | Documentos ou cenas comuns que, comparados, mostram uma regra impossível. O leitor descobre antes de o narrador dizer. | Classificados da casa que ganha um quarto | Cada peça sozinha precisa ser plausível |
