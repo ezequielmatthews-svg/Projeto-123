@@ -203,7 +203,7 @@ const SHOTS = [
   S(47.0, 48.2, 'manha', [1.55, 280, 200, 1.75, 280, 195], { day: 1, ze: 1, clock: 6 * 60 + 2, date: D2 }),
   S(48.2, 51.0, 'xicara', [1.2, 270, 260, 1.5, 260, 300], { day: 1, sat: .35, clock: 6 * 60 + 2, date: D2 }),
   S(51.0, 57.0, 'manha', [1.0, 300, 240, 1.4, 260, 220], { day: 1, cafe: 1, sat: .35, clock: 6 * 60 + 4, date: D2 }),
-  S(57.0, 66.0, 'ficha', [1.3, 270, 200, 2.3, 250, 262], { day: 1, sempre: 1, t0: 58.0, clock: 6 * 60 + 6, date: D2 }),
+  S(57.0, 66.0, 'ficha', [1.3, 270, 200, 1.85, 285, 250], { day: 1, sempre: 1, t0: 58.0, clock: 6 * 60 + 6, date: D2 }),
   S(66.0, 70.0, 'mapa', [1.0, 270, 205, 1.05, 260, 200], { day: 1, sat: .1, noosd: 1, teaser: 1 }),
 ];
 const shotAt = t => SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];

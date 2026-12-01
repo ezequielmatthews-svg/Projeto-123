@@ -23,10 +23,13 @@ base = sub(base, "HW('Lagoa Seca', 200, 113, o.seis ? 1 : sat(k * 3), 13);", "HW
 base = sub(base, "HW('5', 368, 146, o.seis ? 1 : sat(k * 1.6 - .5), 22);", """HW('2', 368, 146, o.sempre ? 1 : sat(k * 1.6 - .5), 22);
     if (o.sempre) {   // a linha 3: o nome inteiro dele; e "mora aqui desde: SEMPRE", em outra letra
       HW('VALDIR R. SOUZA', 150, 256, sat((t - o.t0) / 1.2), 15);
-      PR('MORA AQUI DESDE:', 150, 284, 9);
-      const ks = sat((t - o.t0 - 2.6) / 1.4), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));   // máquina de escrever
-      if (ks > 0) { c.save(); c.font = '20px "Permanent Marker", cursive'; c.fillStyle = '#7a1018'; c.textBaseline = 'middle'; c.translate(262, 286); c.rotate(-.06); c.fillText(word, 0, 0); c.restore(); }
+      const ks = sat((t - o.t0 - 2.6) / 1.4), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));   // máquina de escrever, na coluna "mora aqui desde"
+      if (ks > 0) { c.save(); c.font = '19px "Permanent Marker", cursive'; c.fillStyle = '#7a1018'; c.textBaseline = 'middle'; c.translate(338, 258); c.rotate(-.06); c.fillText(word, 0, 0); c.restore(); }
     }""")
+base = sub(base, "    FORM_ROWS.forEach((s, i) => HW(s, 150, 188 + i * 34, sat(rowsK * 6 - i - .2), 14));", """    FORM_ROWS.forEach((s, i) => HW(s, 150, 188 + i * 34, sat(rowsK * 6 - i - .2), 14));
+    PR('NOME', 150, 174, 8); PR('MORA AQUI DESDE', 334, 174, 8);   // cabeçalho das colunas
+    c.save(); c.strokeStyle = '#9a9a9a'; c.lineWidth = .8 * ZK; c.beginPath(); c.moveTo(326, 168); c.lineTo(326, 430); c.stroke(); c.restore();
+    ['1962', '1983'].forEach((y, i) => HW(y, 340, 188 + i * 34, sat(rowsK * 6 - i - .6), 14));""")
 base = sub(base, "if (!o.cracha && (o.seis ? t < o.t0 + 2 : k < 1)) {", "if (!o.cracha && (o.seis || o.sempre ? t > o.t0 - .2 && t < o.t0 + 1.4 : k < 1)) {")
 base = sub(base, "const px = o.seis ? (t < o.t0", "const px = o.sempre ? 150 + 200 * sat((t - o.t0) / 1.2) : o.seis ? (t < o.t0")
 base = sub(base, "py = o.seis ? (t < o.t0 + .7 ? 150 : 360)", "py = o.sempre ? 258 : o.seis ? (t < o.t0 + .7 ? 150 : 360)")
