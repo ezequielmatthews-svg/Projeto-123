@@ -15,4 +15,6 @@ Canal de terror no TikTok (@fitamaldita1989). Séries: Prédio 42 e Censo 1991 (
 - Prédio 42: quem é de fora diz "a gente"; só a Dona Célia vê o Mateus.
 - Passar falas e legendas pela skill `humanizer` antes de gerar as vozes.
 - Fluxo: roteiro → animação muda → aprovação → vozes (ElevenLabs, uma tentativa por fala, avisar o custo antes) → sons → MP4.
+- Antes de entregar um MP4, rodar `python3 scripts/checar_mp4.py <mp4> --duracao N [--preto-ok a-b]` e só entregar se APROVADO.
+- Efeitos de cena (entradas, legenda palavra a palavra, contador, soco de zoom, rota se desenhando): usar os nomes e parâmetros da skill `biblioteca-de-motion-documental`.
 - Nunca postar pelo usuário; marcar "Conteúdo gerado por IA".
