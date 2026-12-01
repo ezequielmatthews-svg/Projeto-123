@@ -10,7 +10,7 @@ Canal de terror no TikTok (@fitamaldita1989). Séries: Prédio 42 e Censo 1991 (
 ## Regras do canal
 - Gancho com ação ou imagem forte no primeiro quadro; palavra de busca escrita na tela nos 3 primeiros segundos.
 - Episódios das séries com 61–75 s (acima de 1 min); teasers de 12–15 s.
-- Tensão em vez de susto; detalhe sensorial; final ambíguo; a última frase termina em vírgula ou dois-pontos.
+- Tensão em vez de susto; detalhe sensorial. **Toda história tem final fechado:** o conflito se resolve e fica claro o que aconteceu (pode sobrar um último arrepio, mas nada de final em aberto ou frase cortada no fim).
 - Lendas sempre com "a lenda diz" / "contam que"; sem gore; sem zombar de religião; entidades afro-brasileiras nunca como monstro; seres indígenas como guardiões.
 - Prédio 42: quem é de fora diz "a gente"; só a Dona Célia vê o Mateus.
 - Censo 1991 (ficha): todo campo e coluna da ficha vale para todos os moradores e aparece já na primeira vez que a ficha é mostrada. O detalhe estranho (a linha a mais) sempre usa um campo que já existe para todos, nunca um rótulo novo só para ele. O layout da ficha é o mesmo em todas as casas.
