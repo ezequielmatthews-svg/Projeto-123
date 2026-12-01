@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Creepster&family=Permanent+Marker&family=VT323&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.p{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1a1612 0%,#0a0807 70%);font-family:Bungee,sans-serif;color:#eee}
+.p::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px);pointer-events:none}
+.band{position:absolute;top:170px;left:0;right:0;text-align:center}
+.band b{font-family:Creepster,cursive;font-weight:400;color:#ff2a3d;font-size:78px;letter-spacing:3px}
+.band span{display:block;font-family:VT323,monospace;font-size:38px;color:#b8b0a4;letter-spacing:6px;margin-top:2px}
+.pol{position:absolute;left:50%;top:430px;width:860px;padding:30px 30px 110px;background:#ece4d2;box-shadow:0 30px 60px rgba(0,0,0,.7);transform:translateX(-50%) rotate(-2deg)}
+.pol img{display:block;width:100%;filter:sepia(.35) contrast(.95) brightness(.98)}
+.pol .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:64px;color:#2a2a4a}
+.pol::before{content:"";position:absolute;inset:30px 30px 110px;box-shadow:inset 0 0 120px rgba(80,50,20,.45);pointer-events:none}
+.r2{transform:translateX(-50%) rotate(1.6deg)} .r3{transform:translateX(-50%) rotate(-1deg)}
+.t{position:absolute;top:1320px;left:120px;right:120px;text-align:center;font-size:60px;line-height:1.18;text-shadow:0 4px 0 #000}
+.t em{font-style:normal;color:#ff2a3d}
+.s{position:absolute;top:1520px;left:120px;right:120px;text-align:center;font-family:VT323,monospace;font-size:50px;color:#c8bfb2;letter-spacing:2px}
+.n{position:absolute;top:1640px;right:130px;font-family:VT323,monospace;font-size:40px;color:#776e64}
+.swipe{position:absolute;top:1620px;left:0;right:0;text-align:center;font-size:44px;color:#ff2a3d;letter-spacing:4px}
+.stack .pol{top:470px}
+.back{position:absolute;left:50%;top:470px;width:820px;height:820px;transform:translateX(-50%) rotate(1.5deg);background:#e2d8c2;box-shadow:0 30px 60px rgba(0,0,0,.7);background-image:radial-gradient(ellipse at 30% 20%,rgba(140,100,50,.18),transparent 60%),radial-gradient(ellipse at 80% 85%,rgba(120,80,40,.22),transparent 55%)}
+.back .hand{position:absolute;left:80px;right:80px;top:150px;font-family:Caveat,cursive;font-weight:500;font-size:74px;line-height:1.25;color:#23233f;transform:rotate(-2deg)}
+.back .stamp{position:absolute;right:70px;bottom:60px;font-family:VT323,monospace;font-size:40px;color:#8a7a62}
+.phone{position:absolute;left:50%;top:380px;width:720px;height:900px;transform:translateX(-50%);background:#000;border-radius:60px;border:14px solid #222;box-shadow:0 30px 70px rgba(0,0,0,.8);overflow:hidden}
+.phone img{position:absolute;top:100px;left:-200px;height:700px}
+.phone .ui{position:absolute;top:30px;left:0;right:0;text-align:center;font-family:Inter,Arial,sans-serif;font-size:30px;color:#ddd}
+.phone .ui2{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-family:Arial,sans-serif;font-size:28px;color:#aaa}
+.cta .big{position:absolute;top:620px;left:110px;right:110px;text-align:center;font-family:Creepster,cursive;font-size:130px;line-height:1.05;color:#ff2a3d}
+.cta .q{position:absolute;top:980px;left:110px;right:110px;text-align:center;font-size:66px}
+.cta .pill{position:absolute;top:1200px;left:50%;transform:translateX(-50%);background:#ff2a3d;color:#fff;font-size:46px;padding:26px 54px;border-radius:28px}
+</style></head><body>
+
+<div class="p stack" id="p0">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="pol r2" style="top:520px;opacity:.55;filter:blur(1px)"><img src="foto4.png"><div class="cap">sala, 90</div></div>
+  <div class="pol r3" style="top:490px;opacity:.8"><img src="foto2.png"><div class="cap">88</div></div>
+  <div class="pol"><img src="foto1.png"><div class="cap">Natal, 87</div></div>
+  <div class="t">Achei o álbum da minha avó <em>no forro</em>.</div>
+  <div class="s">Repara no fundo de cada foto.</div>
+  <div class="swipe">ARRASTA →</div>
+</div>
+
+<div class="p" id="p1">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="pol"><img src="foto1.png"><div class="cap">Natal, 87</div></div>
+  <div class="t">Natal de 87.</div><div class="s">Olha a janela.</div><div class="n">1/6</div>
+</div>
+
+<div class="p" id="p2">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="pol r2"><img src="foto2.png"><div class="cap">aniversário do Tito, 88</div></div>
+  <div class="t">88. Ela tava <em>no portão</em>.</div><div class="s">Ninguém na foto viu.</div><div class="n">2/6</div>
+</div>
+
+<div class="p" id="p3">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="pol r3"><img src="foto3.png"><div class="cap">varal, 89</div></div>
+  <div class="t">89. Ela veio <em>pro quintal</em>.</div><div class="s">A mesma roupa. Três anos depois.</div><div class="n">3/6</div>
+</div>
+
+<div class="p" id="p4">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="pol"><img src="foto4.png"><div class="cap">sala, 90</div></div>
+  <div class="t">90. Agora <em>dentro de casa</em>.</div><div class="s">Na porta do corredor.</div><div class="n">4/6</div>
+</div>
+
+<div class="p" id="p5">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="pol r2"><img src="foto5.png"><div class="cap">mãe, 91</div></div>
+  <div class="t">91. A última foto <em>da minha avó</em>.</div><div class="s">Repara no ombro dela.</div><div class="n">5/6</div>
+</div>
+
+<div class="p" id="p6">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="back"><div class="hand">Ela aparece um ano antes de alguém ir embora.<br><br>Nunca tirem foto da sala.</div><div class="stamp">verso · 1991</div></div>
+  <div class="t">Atrás da foto, <em>na letra dela</em>:</div>
+</div>
+
+<div class="p" id="p7">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="phone"><div class="ui">Hoje · 03:17</div><img src="foto6.png"><div class="ui2">Foto · Sala</div></div>
+  <div class="t" style="top:1330px">Ontem eu fotografei a sala <em>pra mandar pra minha mãe</em>.</div><div class="s" style="top:1600px">Olha o corredor,</div><div class="n" style="top:1690px">6/6</div>
+</div>
+
+<div class="p cta" id="p8">
+  <div class="band"><b>FITA MALDITA</b><span>O ÁLBUM DA MINHA AVÓ</span></div>
+  <div class="big">VOCÊ JOGARIA O ÁLBUM FORA?</div>
+  <div class="q">Comenta: SIM ou NÃO</div>
+  <div class="pill">SEGUE PRA MAIS HISTÓRIAS</div>
+</div>
+</body></html>
