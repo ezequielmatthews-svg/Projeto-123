@@ -267,7 +267,7 @@ elif CENA == 'fachada':
     caixa('remendo', (2.5, -4.2, -.002), (2.2, 1.4, .01), mat('remendo', (.07, .07, .075, 1), .8))
     caixa('guia', (0, -1.75, .03), (40, .15, .2), concreto)
     caixa('calcada', (0, -.9, .05), (40, 1.6, .1), mat('calc', (.5, .49, .46, 1), .95, ruido=.55, escala=4))
-    for k in range(40):   # mato nas frestas e na beira do muro
+    for k in range(0):   # mato nas frestas (desligado: parecia cone) e na beira do muro
         x = random.uniform(-12, 12); y = random.choice([random.uniform(-.15, -.02), random.uniform(-1.6, -1.5)])
         bpy.ops.mesh.primitive_cone_add(vertices=5, radius1=random.uniform(.04, .1), depth=random.uniform(.1, .35), location=(x, y, .15))
         o = bpy.context.object; o.rotation_euler = (random.uniform(-.3, .3), random.uniform(-.3, .3), 0)
