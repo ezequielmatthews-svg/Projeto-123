@@ -1,0 +1,150 @@
+{
+ "episodio": "Censo 1991 · Matinta Perera",
+ "duracao": 70,
+ "efeitos": [
+  {
+   "arquivo": "../regra316/02-chuva.mp3",
+   "trechos": [
+    [
+     2.7,
+     20.0
+    ]
+   ],
+   "volume": -19,
+   "fade": 0.4
+  },
+  {
+   "arquivo": "../corredor/12-noite.mp3",
+   "trechos": [
+    [
+     20.0,
+     43.0
+    ]
+   ],
+   "volume": -22,
+   "fade": 0.5
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 1.0,
+   "volume": -12
+  },
+  {
+   "arquivo": "../corredor/08-susto.mp3",
+   "inicio": 10.6,
+   "volume": -24
+  },
+  {
+   "arquivo": "../valenca/12-coracao.mp3",
+   "trechos": [
+    [
+     27.0,
+     43.0
+    ]
+   ],
+   "volume": -16,
+   "fade": 0.5
+  },
+  {
+   "arquivo": "../corredor/02-zumbido.mp3",
+   "trechos": [
+    [
+     31.0,
+     40.0
+    ]
+   ],
+   "volume": -21,
+   "fade": 0.6
+  },
+  {
+   "arquivo": "../corredor/13-respiracao.mp3",
+   "inicio": 40.2,
+   "volume": -11
+  },
+  {
+   "arquivo": "../valenca/09-assoalho.mp3",
+   "inicio": 40.0,
+   "volume": -12
+  },
+  {
+   "arquivo": "../regra316/02-chuva.mp3",
+   "trechos": [
+    [
+     43.0,
+     57.0
+    ]
+   ],
+   "volume": -27,
+   "fade": 0.5
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 46.7,
+   "volume": -12
+  },
+  {
+   "arquivo": "../valenca/01-pancada.mp3",
+   "inicio": 64.6,
+   "volume": -14
+  },
+  {
+   "arquivo": "../corredor/08-susto.mp3",
+   "inicio": 66.0,
+   "volume": -18
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 0.0,
+   "volume": -8,
+   "pan": 0
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 20.6,
+   "volume": -11.5,
+   "pan": -0.6
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 22.9,
+   "volume": -11.0,
+   "pan": 0.6
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 25.1,
+   "volume": -10.5,
+   "pan": -0.6
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 27.4,
+   "volume": -10.0,
+   "pan": 0.6
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 30.2,
+   "volume": -9.5,
+   "pan": -0.6
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 33.6,
+   "volume": -9.0,
+   "pan": 0.6
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 37.1,
+   "volume": -8,
+   "pan": 0
+  },
+  {
+   "arquivo": "assobio.mp3",
+   "inicio": 69.0,
+   "volume": -10,
+   "pan": 0
+  }
+ ]
+}

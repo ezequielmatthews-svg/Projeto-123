@@ -23,7 +23,7 @@ base = sub(base, "HW('Lagoa Seca', 200, 113, o.seis ? 1 : sat(k * 3), 13);", "HW
 base = sub(base, "HW('5', 368, 146, o.seis ? 1 : sat(k * 1.6 - .5), 22);", """HW('2', 368, 146, o.sempre ? 1 : sat(k * 1.6 - .5), 22);
     if (o.sempre) {   // a linha 3: o nome inteiro dele; e "mora aqui desde: SEMPRE", em outra letra
       HW('VALDIR R. SOUZA', 150, 256, sat((t - o.t0) / 1.2), 15);
-      const ks = sat((t - o.t0 - 2.6) / 1.4), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));   // máquina de escrever, na coluna "mora aqui desde"
+      const ks = sat((t - o.t0 - 5.6) / 1.2), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));   // máquina de escrever, na coluna "mora aqui desde"
       if (ks > 0) { c.save(); c.font = '19px "Permanent Marker", cursive'; c.fillStyle = '#7a1018'; c.textBaseline = 'middle'; c.translate(338, 258); c.rotate(-.06); c.fillText(word, 0, 0); c.restore(); }
     }""")
 base = sub(base, "    FORM_ROWS.forEach((s, i) => HW(s, 150, 188 + i * 34, sat(rowsK * 6 - i - .2), 14));", """    FORM_ROWS.forEach((s, i) => HW(s, 150, 188 + i * 34, sat(rowsK * 6 - i - .2), 14));
