@@ -14,7 +14,7 @@
 2. **Obstáculo**: a primeira pista estranha.
 3–5. **Tensão**: cada slide piora ou acrescenta uma pista; o padrão aparece para quem compara.
 6. **Virada**: a regra fica clara.
-7. **Clímax**: o perigo no presente.
+7. **Confronto**: o perigo no presente.
 8. **Escolha e falso alívio**: o protagonista decide e parece que deu certo.
 9. **Clímax e desfecho**: a verdade se impõe; conflito resolvido + imagem final forte.
 10. **Chamada**: pergunta de resposta fácil (SIM ou NÃO).
