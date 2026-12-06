@@ -132,8 +132,8 @@ build('censo4', 3552, False, """  [5, 62, 'NÃO ABRE. / NEM SE *ELE CHORAR*.', '
   [968, 1074, 'O SENHOR DORME / NO PAIOL. / TRANCA POR DENTRO. / E NÃO ABRE. / *NEM SE CHORAR*.', 'cida'],
   [1082, 1172, 'A LENDA DIZ / QUE O MENINO / QUE NASCE / DEPOIS DE SEIS MENINAS / *VIRA LOBISOMEM*.', 'narrador'],
   [1178, 1254, 'AOS TREZE ANOS. / TODA *QUINTA PRA SEXTA*.', 'narrador'],
-  [1260, 1340, 'ELE ROLA NA TERRA / *ONDE O BURRO DEITA*.', 'narrador'],
-  [1346, 1426, 'CORRE SETE SÍTIOS / *ANTES DO GALO CANTAR*.', 'narrador'],
+  [1260, 1340, 'ELE ROLA NA TERRA / *ONDE OS BICHOS DEITAM*.', 'narrador'],
+  [1346, 1426, 'CORRE SETE ENCRUZILHADAS / *ANTES DO GALO CANTAR*.', 'narrador'],
   [1434, 1560, 'SÓ TEM UM JEITO / DE IMPEDIR: / A IRMÃ MAIS VELHA / SER *MADRINHA DELE* / NO BATISMO.', 'narrador'],
   [1566, 1650, 'A MAIS VELHA / SOU EU. / MAS A MÃE / *CHAMOU A COMADRE*.', 'dorinha'],
   [1658, 1686, 'POR QUÊ?', 'narrador'],
@@ -162,6 +162,6 @@ build('censo4', 3552, False, """  [5, 62, 'NÃO ABRE. / NEM SE *ELE CHORAR*.', '
       '''      <li class="hot"><b>0–3 s</b><span>Flash-forward: a porta do paiol tremendo, unhas riscando a madeira, um olho amarelo na fresta. LOBISOMEM · NUNCA ABRA SE CHORAR. 11 HORAS ANTES.</span></li>
       <li><b>3–26 s</b><span>Estrada vermelha, queimada, céu de ferrugem. Dona Cida e as seis meninas: “Oito.” A ficha com oito linhas. No varal, sete roupas de criança; uma de menino.</span></li>
       <li><b>26–45 s</b><span>A janta: PRATOS 1→9. O nono vai pro quartinho com cadeado. “Mãe... tá começando.” “Hoje ele faz treze anos.” “Não abre. Nem se chorar.”</span></li>
-      <li><b>45–75 s</b><span>A lenda: o menino que nasce depois de seis meninas, a terra onde o burro deita, sete sítios. A foto do batizado: a madrinha devia ser a Dorinha, que tinha doze anos.</span></li>
+      <li><b>45–75 s</b><span>A lenda: o menino que nasce depois de seis meninas, a terra onde os bichos deitam, sete encruzilhadas. A foto do batizado: a madrinha devia ser a Dorinha, que tinha doze anos.</span></li>
       <li><b>75–120 s</b><span>A noite: o cadeado cai, os cachorros sob o fogão, a coisa no curral, o olho na fresta. O Nilo caçando “onça”. 4h: “Moço... abre. Tô com frio.” Ele abre e esconde o menino no colete.</span></li>
       <li class="hot"><b>120–148 s</b><span>De manhã: a Cida chora; a Dorinha cobre o irmão com o casaco, como madrinha. Na ficha: 9, linha nove ANTÔNIO · 1978; na linha 10, apagado, VALDIR R. SOUZA · SEMPRE. “O senhor não tem cheiro de nada.” Próxima casa: Rio Grande do Sul.</span></li>''')
