@@ -46,6 +46,11 @@ base = sub(base, "HW('5', 368, 146, o.seis ? 1 : sat(k * 1.6 - .5), 22);", """HW
 base = sub(base, "if (!o.cracha && (o.seis ? t < o.t0 + 2 : k < 1)) {", "if (!o.cracha && !o.dez && (o.nove ? t > o.t0 - .2 && t < o.t0 + 2.8 : k < 1)) {")
 base = sub(base, "const px = o.seis ? (t < o.t0 + .7 ? 380 : 150 + 204 * sat((t - o.t0 - .6) / 1.2)) : 200 + (k * 240) % 200, py = o.seis ? (t < o.t0 + .7 ? 150 : 360) : 188 + Math.floor(k * 5) * 34;",
                  "const px = o.nove ? (t < o.t0 + .8 ? 380 : t < o.t0 + 2.3 ? 150 + 140 * sat((t - o.t0 - .8) / 1.4) : 340 + 40 * sat((t - o.t0 - 2.3) / .5)) : 200 + (k * 240) % 200, py = o.nove ? (t < o.t0 + .8 ? 150 : 388) : 188 + Math.floor(k * 8) * 25;")
+# corpo: ombro arredondado e pescoço que entra embaixo do queixo (a cabeça não flutua)
+base = sub(base, "cel(B.map(dn([[-60, 2], [60, 2], [76, 40], [82, 130], [-82, 130], [-76, 40]])), p.shirt, p.shirtSh, id, { sh: 6 });",
+                 "cel(B.map(dn([[-22, -2], [22, -2], [54, 6], [72, 26], [80, 60], [82, 130], [-82, 130], [-80, 60], [-72, 26], [-54, 6]])), p.shirt, p.shirtSh, id, { sh: 6 });")
+base = sub(base, "cel(B.map(dn([[-12, -16], [12, -16], [13, 6], [-13, 6]])), sk, skS, id + 5, { lw: 2.4 });",
+                 "cel(B.map(dn([[-12, -44], [12, -44], [15, 4], [8, 9], [-8, 9], [-15, 4]])), sk, skS, id + 5, { lw: 2.4 }); { const q = H.p(0, 30), sc = Math.hypot(H.a, H.b), rg = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], 16 * sc); rg.addColorStop(0, 'rgba(40,20,10,.35)'); rg.addColorStop(1, 'rgba(40,20,10,0)'); c.fillStyle = rg; c.fillRect(q[0] - 16 * sc, q[1] - 16 * sc, 32 * sc, 32 * sc); }   // sombra do queixo no pescoço")
 # o mapa: do Mato Grosso pro Rio Grande do Sul
 base = sub(base, "c.fillText('MINAS GERAIS', 430, 380); c.fillText('GOIÁS', 90, 70);", "c.fillText('MATO GROSSO', 420, 60); c.fillText('RIO GRANDE DO SUL', 170, 395);")
 base = sub(base, "const t = d / FPS, k = sat((t - 58.5) / 1.4);", "const t = d / FPS, k = sat((t - 148.8) / 1.4);")

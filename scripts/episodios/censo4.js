@@ -76,6 +76,11 @@ function fumaca(t, y0 = 40, k = 1, col = '170,150,130') {   // fumaça de queima
 function tabuas(x0, x1, y0, y1, id, cor = '#4a3828', sh = '#36281c', larg = 64) {
   for (let i = 0; x0 + i * larg < x1; i++) cel(dn([[x0 + i * larg, y0], [x0 + (i + 1) * larg - 6, y0], [x0 + (i + 1) * larg - 6, y1], [x0 + i * larg, y1]], 14), cor, sh, id + i, { sh: 3, lw: 1.4 });
 }
+function braco(B, p, side, hx, hy, id, o = {}) {   // braço de verdade: sai do ombro, dobra no cotovelo, mão no lugar
+  const sc = Math.hypot(B.a, B.b), sh = B.p(side * 60, 26), mx = (sh[0] + hx) / 2 + side * (o.out ?? 14) * sc, my = (sh[1] + hy) / 2 + (o.down ?? 16) * sc;
+  cel(limb([sh, [mx, my], [hx, hy]], [19 * sc, 15 * sc, 12 * sc]), p.vest || p.shirt, p.vestSh || p.shirtSh, id, { sh: 3 });
+  cel(circ(hx, hy, 8.5 * sc, 7.5 * sc, 10), p.skin, p.skinSh, id + 1, { sh: 2, lw: 1.6 });
+}
 function risco(B, k = 1) {   // o arranhão do tiro de raspão no ombro: um risco fino, sem gore
   c.save(); c.globalAlpha = .85 * k; stroke(B.map([[34, 12], [50, 6], [58, 4]]), 2.2, 9100, '#b81c24', .2); c.restore();
 }
@@ -124,11 +129,13 @@ function drawPaiol(d, f, o, pass) {
       if (o.nilo) {   // o Nilo na porta: espingarda, chapéu, a lanterna na cara da gente
         const N = new M().t(270, 290).s(1.25);
         bust(N, Object.assign({}, NILO, { d, talk: talkingIn(d, NILO_TALK), look: -.2, lookY: .4, brow: 2 }), 5100);
-        stroke([[200, 400], [330, 160]], 7, 5160, '#1a1816');   // o cano
+        stroke([[170, 404], [392, 318]], 7, 5160, '#1a1816'); cel(dn([[160, 400], [204, 384], [212, 404], [168, 420]], 4), '#4a3020', null, 5161, { lw: 1.4 });   // a espingarda: coronha embaixo, cano pro alto
+        braco(N, NILO, -1, 214, 390, 5162, { out: -8 }); braco(N, NILO, 1, 318, 348, 5164, { out: 8 });
       } else {
         const T = new M().t(270, 330).s(1.0);
         bust(T, Object.assign({}, TONICO_PO, { d, talk: talkingIn(d, TON_TALK), eye: .9, look: .4, lookY: .5, tilt: -.15 }, o.colete ? COLETE : {}), 5200);
-        cel(limb([[214, 410], [240, 366], [300, 360]], [16, 14, 12]), TONICO_PO.skin, TONICO_PO.skinSh, 5250, { sh: 2 });   // os braços abraçando os joelhos
+        cel(circ(246, 404, 30, 24, 12), TONICO_PO.skin, TONICO_PO.skinSh, 5250, { sh: 3 }); cel(circ(298, 406, 30, 24, 12), TONICO_PO.skin, TONICO_PO.skinSh, 5251, { sh: 3 });   // os joelhos dobrados
+        braco(T, Object.assign({}, TONICO_PO, o.colete ? COLETE : {}), -1, 262, 392, 5252, { out: -4, down: 4 }); braco(T, Object.assign({}, TONICO_PO, o.colete ? COLETE : {}), 1, 282, 394, 5254, { out: 4, down: 4 });   // os braços em volta dos joelhos
         for (let i = 0; i < 40; i++) { const p = T.p(-60 + h2(i, 3) * 120, -90 + h2(i, 4) * 200); c.fillStyle = 'rgba(150,70,40,.35)'; c.fillRect(p[0], p[1], 2, 2); }   // terra
       }
     }
@@ -201,6 +208,7 @@ function drawVaranda(d, f, o, pass) {
     // as meninas (da mais velha à mais nova), atrás
     const pos = [[350, 214, .82, DORINHA], [430, 222, .78, MENINAS[0]], [500, 230, .74, MENINAS[1]], [390, 262, .66, MENINAS[2]], [460, 270, .62, MENINAS[3]], [530, 278, .58, MENINAS[4]]];
     pos.forEach(([x, y, s, p], i) => bust(new M().t(x, y).s(s), Object.assign({}, p, { d, look: -.8, lookY: .1 + (i % 2) * .1 }), 5520 + i * 40));
+    cel(dn([[250, 296], [620, 296], [620, 480], [250, 480]], 12), '#e6dcc6', '#c8bca4', 5590, { sh: 4 }); rect(244, 288, 380, 12, '#b8a888');   // a mureta caiada da varanda
     bust(new M().t(230, 300).s(1.2), Object.assign({}, CIDA, { d, talk: talkingIn(d, CIDA_TALK), look: -.3, lookY: .1, brow: o.close ? 1 : 0 }), 5800);
     rect(-80, 420, 700, 60, '#8a5a3a');
   } else if (pass === 'light') {
@@ -211,21 +219,23 @@ function drawVaranda(d, f, o, pass) {
 // 4) o varal: seis vestidinhos e uma camisa de menino (vermelha)
 function drawVaral(d, f, o, pass) {
   const t = d / FPS, sw = i => Math.sin(t * 1.3 + i) * 3;
-  const roupas = [[30, '#c8b8a0'], [100, '#a8b8c8'], [170, '#c8a8b0'], [240, '#b8c8a8'], [380, '#d0c0a0'], [450, '#b0a0c0']];
-  const camisa = (glowOnly) => {   // a camisa e o calção do menino, entre os vestidos
-    const x = 310, s = sw(9);
-    const P1 = dn([[x - 30, 70], [x + 30, 70], [x + 44, 90], [x + 32, 100], [x + 26, 92], [x + 26, 150 + s], [x - 26, 150 + s], [x - 26, 92], [x - 32, 100], [x - 44, 90]], 6);
-    const P2 = dn([[x - 24, 160], [x + 24, 160], [x + 26, 206 + s], [x + 4, 206 + s], [x, 184], [x - 4, 206 + s], [x - 26, 206 + s]], 6);
-    if (glowOnly) { c.save(); c.fillStyle = 'rgba(184,64,42,.9)'; trace(c, P1, true); c.fill(); c.fillStyle = 'rgba(70,70,90,.85)'; trace(c, P2, true); c.fill(); c.restore(); }
-    else { cel(P1, '#b8402a', '#8a2e1e', 5960, { sh: 3 }); cel(P2, '#4a4a5a', '#363644', 5961, { sh: 2 }); }
+  const lineY = x => 66 + (x + 80) / 700 * 8 + Math.sin((x + 80) / 700 * Math.PI) * 10;   // o varal cede no meio
+  const roupas = [[10, '#c8b8a0'], [80, '#a8b8c8'], [150, '#c8a8b0'], [220, '#b8c8a8'], [430, '#d0c0a0'], [500, '#b0a0c0']];
+  const pino = (x, id) => { const y = lineY(x); cel(dn([[x - 2.5, y - 7], [x + 2.5, y - 7], [x + 2.5, y + 7], [x - 2.5, y + 7]], 3), '#8a6a3a', null, id, { lw: 1 }); };
+  const camisa = (glowOnly) => {   // a camisa presa pelos ombros; o calção ao lado, preso pelo cós
+    const x = 300, y = lineY(x), s = sw(9), x2 = 372, y2 = lineY(x2), s2 = sw(4);
+    const P1 = dn([[x - 30, y], [x + 30, y + 1], [x + 46, y + 18], [x + 34, y + 30], [x + 27, y + 22], [x + 27 + s * .5, y + 86 + s], [x - 27 + s * .5, y + 86 + s], [x - 27, y + 22], [x - 34, y + 30], [x - 46, y + 18]], 6);
+    const P2 = dn([[x2 - 26, y2], [x2 + 26, y2 + 1], [x2 + 28 + s2 * .4, y2 + 50 + s2], [x2 + 4 + s2 * .4, y2 + 52 + s2], [x2 + s2 * .3, y2 + 26], [x2 - 4 + s2 * .4, y2 + 52 + s2], [x2 - 28 + s2 * .4, y2 + 50 + s2]], 6);
+    if (glowOnly) { c.save(); c.fillStyle = 'rgba(184,64,42,.9)'; trace(c, P1, true); c.fill(); c.restore(); }
+    else { cel(P1, '#b8402a', '#8a2e1e', 5960, { sh: 3 }); cel(P2, '#4a4a5a', '#363644', 5961, { sh: 2 }); stroke([[x2 - 26, y2 + 6], [x2 + 26, y2 + 7]], 1.4, 5962, 'rgba(20,20,30,.6)'); }
   };
   if (pass === 'base') {
     const g2 = c.createLinearGradient(0, -80, 0, 260); g2.addColorStop(0, '#8a6a58'); g2.addColorStop(1, '#c8a080'); c.fillStyle = g2; c.fillRect(-80, -80, 700, 340);
-    rect(-80, 250, 700, 230, '#9a5a36'); arvoreCerrado(560, 260, 1.1, 5900);
-    stroke([[-80, 66], [620, 74]], 1.6, 5910, '#2a2018');
-    roupas.forEach(([x, col], i) => { const s = sw(i); cel(dn([[x, 68], [x + 50, 69], [x + 60 + s, 190], [x - 8 + s, 188]], 8), col, null, 5920 + i, { lw: 1.4 }); cel(dn([[x + 12, 68], [x + 38, 69], [x + 34, 86], [x + 16, 86]], 4), 'rgba(0,0,0,.08)', null, 5930 + i, { lw: .6 }); });   // vestidinhos
-    camisa(false);
-    for (let i = 0; i < 8; i++) stroke([[30 + i * 70, 64], [30 + i * 70, 74]], 2, 5940 + i, '#6a5a3a');   // prendedores
+    rect(-80, 250, 700, 230, '#9a5a36'); arvoreCerrado(580, 260, 1.1, 5900);
+    stroke([[-60, 40], [-60, 300]], 6, 5911, '#4a3a2a'); stroke([[600, 50], [600, 300]], 6, 5912, '#4a3a2a');   // os mourões do varal
+    const L = []; for (let i = 0; i <= 28; i++) { const x = -60 + i * 660 / 28; L.push([x, lineY(x)]); } stroke(L, 1.6, 5910, '#2a2018');
+    roupas.forEach(([x, col], i) => { const s = sw(i), y = lineY(x + 25); cel(dn([[x, y], [x + 50, y + 1], [x + 60 + s, y + 122], [x - 8 + s, y + 120]], 8), col, null, 5920 + i, { lw: 1.4 }); cel(dn([[x + 12, y], [x + 38, y + 1], [x + 34, y + 18], [x + 16, y + 18]], 4), 'rgba(0,0,0,.08)', null, 5930 + i, { lw: .6 }); pino(x + 6, 5940 + i * 2); pino(x + 44, 5941 + i * 2); });   // vestidinhos
+    camisa(false); pino(272, 5954); pino(328, 5955); pino(350, 5956); pino(394, 5957);
   } else if (pass === 'light') {
     litW(300, 40, 520, 'rgba(255,190,130,.3)');
   } else { camisa(true); fumaca(t, -40, .6); }
@@ -270,8 +280,9 @@ function drawQuartinho(d, f, o, pass) {
     if (o.cida) {
       const B = new M().t(140, 300).s(1.15);
       bust(B, Object.assign({}, CIDA, { d, look: .9, lookY: .3 }), 6600);
-      prato(205, 372, 1.1, 6680, 1);
-      cel(circ(178, 378, 16, 12, 10), CIDA.skin, CIDA.skinSh, 6690, { sh: 2 }); cel(circ(232, 380, 16, 12, 10), CIDA.skin, CIDA.skinSh, 6691, { sh: 2 });   // as mãos segurando
+      braco(B, CIDA, -1, 176, 380, 6690, { out: -10 }); braco(B, CIDA, 1, 236, 382, 6692, { out: 8 });
+      prato(206, 374, 1.1, 6680, 1);
+      cel(circ(178, 380, 9, 8, 10), CIDA.skin, CIDA.skinSh, 6694, { sh: 2 }); cel(circ(234, 382, 9, 8, 10), CIDA.skin, CIDA.skinSh, 6695, { sh: 2 });   // os dedos na beira do prato
     }
   } else if (pass === 'light') {
     if (o.noite) litW(320, -60, 520, 'rgba(160,180,230,.25)'); else litW(300, -40, 560, 'rgba(255,180,120,.3)');
@@ -337,12 +348,15 @@ function drawBatizado(d, f, o, pass) {
     rect(-80, -80, 700, 560, '#2a2018');
     cel(dn([[60, -10], [480, -10], [480, 420], [60, 420]], 12), '#efe6d2', '#d8ccb2', 7000, { sh: 3 });   // a foto, com borda branca
     rect(80, 10, 380, 330, '#9a9080');
+    c.save(); c.beginPath(); c.rect(80, 10, 380, 330); c.clip();
     bust(new M().t(330, 260).s(.95), Object.assign({}, CIDA, { d, look: -.6, lookY: .3, smile: 1 }), 7010);
     const Cm = new M().t(230, 250).s(1.0);
     bust(Cm, Object.assign({}, COMADRE, { d, look: .2, lookY: .6, smile: 1 }), 7060);
-    cel(dn([[180, 300], [290, 296], [300, 330], [176, 336]], 8), '#faf6ec', '#d8d0c0', 7110, { sh: 3 });   // a manta branca do nenê
-    cel(circ(196, 306, 14, 12, 10), '#c49270', '#9c6e52', 7111, { sh: 2 });
+    cel(circ(232, 316, 52, 20, 14, -.08), '#faf6ec', '#d8d0c0', 7110, { sh: 3 });   // a manta branca do nenê
+    cel(circ(190, 310, 13, 11, 10), '#c49270', '#9c6e52', 7111, { sh: 2 });
+    braco(Cm, COMADRE, -1, 214, 336, 7112, { out: -6, down: 6 }); braco(Cm, COMADRE, 1, 262, 330, 7114, { out: 6, down: 6 });   // os braços embalando
     bust(new M().t(410, 300).s(.62), Object.assign({}, DORINHA, { d, kid: 1, look: -1, lookY: 1, eye: .7 }), 7120);   // a Dorinha, doze anos, olhando pro chão
+    c.restore();
     c.save(); c.font = '16px "Permanent Marker", cursive'; c.fillStyle = '#5a4a3a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('batizado do Antônio · ago. 1978', 270, 384); c.restore();
   } else if (pass === 'light') litW(270, 100, 520, 'rgba(255,240,210,.25)');
 }
@@ -354,10 +368,10 @@ function drawDorinha(d, f, o, pass) {
     tabuas(-80, 640, -80, 480, 7200, '#4a3828', '#36281c');
     cel(dn([[330, 20], [520, 20], [520, 480], [330, 480]], 10), '#120c08', null, 7230, { lw: 2.6 });   // a porta do paiol, aberta
     bust(new M().t(o.close ? 260 : 220, 300).s(o.close ? 1.8 : 1.35), Object.assign({}, DORINHA, { d, talk: talkingIn(d, DOR_TALK), look: o.close ? -1 : .6, lookY: o.close ? .2 : .1, eye: .9 }), 7240);
-    if (!o.close) { lampiao(new M().t(330, 380).s(1.1), 7300); cel(circ(330, 384, 18, 13, 10), DORINHA.skin, DORINHA.skinSh, 7310, { sh: 2 }); }
+    if (!o.close) { lampiao(new M().t(338, 414).s(1.1), 7300); braco(new M().t(220, 300).s(1.35), DORINHA, 1, 338, 318, 7310, { out: 10, down: 22 }); }
   } else if (pass === 'light') {
-    litW(o.close ? 400 : 330, 300, 360, 'rgba(255,170,100,.5)');
-  } else if (!o.close) chama(new M().t(330, 380).s(1.1), f, 1.1);
+    litW(o.close ? 400 : 338, o.close ? 300 : 352, 360, 'rgba(255,170,100,.5)');
+  } else if (!o.close) chama(new M().t(338, 414).s(1.1), f, 1.1);
 }
 
 // 12) o Valdir de perto, no lampião; a luz da lanterna do vizinho varrendo as frestas
@@ -404,14 +418,14 @@ function drawPasto(d, f, o, pass) {
   if (pass === 'base') {
     rect(-80, -80, 700, 560, '#0e0e14'); rect(-80, 270, 700, 210, '#141210');
     for (let i = 0; i < 9; i++) arvoreCerrado(-60 + i * 80, 280, .6 + h2(i, 3) * .4, 7600 + i * 10, '#050505');
-    if (o.nilo) { const N = new M().t(330, 330).s(1.6); bust(N, Object.assign({}, NILO, { d, talk: talkingIn(d, NILO_TALK), look: -.9, lookY: -.1, brow: 2 }), 7700); stroke([[150, 380], [430, 300]], 9, 7760, '#141210'); }
+    if (o.nilo) { const N = new M().t(330, 330).s(1.6); bust(N, Object.assign({}, NILO, { d, talk: talkingIn(d, NILO_TALK), look: -.9, lookY: -.1, brow: 2 }), 7700); stroke([[170, 470], [470, 372]], 9, 7760, '#141210'); braco(N, NILO, -1, 236, 448, 7762, { out: -8 }); braco(N, NILO, 1, 368, 406, 7764, { out: 8 }); }
   } else if (pass === 'light') {
     lan.forEach(([x, y]) => litW(x, y, 130, 'rgba(255,240,200,.3)'));
     if (o.nilo) litW(260, 330, 220, 'rgba(255,240,200,.3)');
   } else {
     c.save(); c.globalCompositeOperation = 'lighter';
     lan.forEach(([x, y]) => { glow(x, y, 26, 'rgba(255,245,210,.6)'); c.fillStyle = '#fffbe8'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); });
-    if (tiro) { c.fillStyle = 'rgba(255,230,180,.35)'; c.fillRect(-80, -80, 700, 560); glow(o.nilo ? 430 : 300, o.nilo ? 300 : 262, 60, 'rgba(255,220,140,.9)'); }
+    if (tiro) { c.fillStyle = 'rgba(255,230,180,.35)'; c.fillRect(-80, -80, 700, 560); glow(o.nilo ? 470 : 300, o.nilo ? 372 : 262, 60, 'rgba(255,220,140,.9)'); }
     c.restore();
   }
 }
@@ -419,8 +433,8 @@ function drawPasto(d, f, o, pass) {
 // 15) o amanhecer: a Dona Cida abraçando o Tonico (no colete do censo); a Dorinha cobre ele com o casaco
 function drawAmanhecer(d, f, o, pass) {
   const t = d / FPS;
-  const casaco = (glowOnly) => {
-    const P = dn([[226, 250], [316, 250], [334, 340], [210, 344]], 8);
+  const casaco = (glowOnly) => {   // o casaco por cima dos ombros, aberto na frente
+    const P = new M().t(270, 300).s(1.1).map(dn([[-64, 0], [-24, -6], [-12, 4], [12, 4], [24, -6], [64, 0], [82, 30], [88, 130], [52, 130], [40, 36], [-40, 36], [-52, 130], [-88, 130], [-82, 30]], 6));
     if (glowOnly) { c.save(); c.fillStyle = 'rgba(200,90,120,.85)'; trace(c, P, true); c.fill(); c.restore(); } else cel(P, '#c85a78', '#9a405a', 7990, { sh: 4 });
   };
   if (pass === 'base') {
@@ -430,11 +444,11 @@ function drawAmanhecer(d, f, o, pass) {
     const T = new M().t(270, 300).s(1.1);
     bust(T, Object.assign({}, TONICO_PO, COLETE, { d, eye: .7, look: .2, lookY: .5, tilt: -.1 }), 7820);
     bust(new M().t(o.close ? 150 : 170, 290).s(o.close ? 1.4 : 1.15).r(.15), Object.assign({}, CIDA, { d, talk: talkingIn(d, CIDA_TALK), eye: .55, brow: 2, look: .8, lookY: .3 }), 7870);
-    if (!o.close) cel(limb([[200, 330], [250, 320], [300, 318]], [14, 12, 11]), CIDA.skin, CIDA.skinSh, 7930, { sh: 2 });   // o braço abraçando
-    if (o.casaco) { bust(new M().t(390, 250).s(1.05), Object.assign({}, DORINHA, { d, look: -.9, lookY: .6 }), 7940); casaco(false); }
+    if (o.casaco) { bust(new M().t(400, 250).s(1.05), Object.assign({}, DORINHA, { d, look: -.9, lookY: .6 }), 7940); casaco(false); }
+    if (!o.close) { const Cb = new M().t(170, 290).s(1.15).r(.15); const sh = Cb.p(60, 26), hand = T.p(50, 16), el = T.p(-36, 10); cel(limb([sh, el, hand], [20, 16, 13]), CIDA.shirt, CIDA.shirtSh, 7930, { sh: 3 }); cel(circ(hand[0], hand[1], 9, 8, 10), CIDA.skin, CIDA.skinSh, 7931, { sh: 2 }); }   // o braço por cima do ombro dele
   } else if (pass === 'light') {
     litW(500, 60, 560, 'rgba(255,200,150,.35)');
-  } else { const T = new M().t(270, 300).s(1.1); risco(T); mancha(T); if (o.casaco) casaco(true); }
+  } else { const T = new M().t(270, 300).s(1.1); if (o.casaco) casaco(true); else { risco(T); mancha(new M().t(270 + 92 * 1.1, 300).s(1.1)); } }
 }
 
 // 16) o Tonico de perto, de manhã: os olhos ainda amarelos
