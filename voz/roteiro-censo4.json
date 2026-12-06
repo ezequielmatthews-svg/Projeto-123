@@ -1,0 +1,382 @@
+{
+ "episodio": "Fita Maldita · Censo 1991 · Casa 4 · O sétimo filho",
+ "frames": 3672,
+ "vozes": {
+  "narrador": "ElevenLabs · Antônio (Valdir) · eleven_v4",
+  "cida": "ElevenLabs · Buzunga (Cida) · eleven_v4",
+  "dorinha": "ElevenLabs · Francisca (Dorinha) · eleven_v4",
+  "tonico": "ElevenLabs · Bianca, voz infantil (Tonico) · eleven_v4",
+  "nilo": "ElevenLabs · Jairo Moraes (Nilo) · eleven_v4"
+ },
+ "falas": [
+  {
+   "personagem": "cida",
+   "inicio": 0.21,
+   "arquivo": "voz/elevenlabs/censo4/01-cida.mp3",
+   "limite": 3.18,
+   "fala": "[whispering, urgent, scared] Não abre. Nem se ele chorar.",
+   "legenda": "NÃO ABRE. / NEM SE *ELE CHORAR*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 3.58,
+   "arquivo": "voz/elevenlabs/censo4/02-narrador.mp3",
+   "limite": 7.77,
+   "fala": "[low, remembering] Casa quatro. Mato Grosso, agosto de noventa e um.",
+   "legenda": "CASA QUATRO. / MATO GROSSO, / AGOSTO DE *NOVENTA E UM*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 7.42,
+   "arquivo": "voz/elevenlabs/censo4/03-narrador.mp3",
+   "limite": 11.68,
+   "fala": "[low] Era época de queimada. O céu tinha cor de ferrugem.",
+   "legenda": "ERA ÉPOCA / DE QUEIMADA. / O CÉU TINHA / *COR DE FERRUGEM*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 11.33,
+   "arquivo": "voz/elevenlabs/censo4/04-narrador.mp3",
+   "limite": 14.27,
+   "fala": "[polite, tired] Boa tarde. Quantas pessoas moram aqui?",
+   "legenda": "BOA TARDE. / QUANTAS PESSOAS / MORAM AQUI?",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "cida",
+   "inicio": 13.92,
+   "arquivo": "voz/elevenlabs/censo4/05-cida.mp3",
+   "limite": 17.77,
+   "fala": "[dry, tired] Oito. Eu, o Tião e as seis meninas.",
+   "legenda": "OITO. / EU, O TIÃO / E *AS SEIS MENINAS*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 17.5,
+   "arquivo": "voz/elevenlabs/censo4/06-narrador.mp3",
+   "limite": 21.02,
+   "fala": "[flat] Escrevi oito linhas.",
+   "legenda": "ESCREVI / *OITO LINHAS*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 20.67,
+   "arquivo": "voz/elevenlabs/censo4/07-narrador.mp3",
+   "limite": 24.43,
+   "fala": "[low] No varal, sete roupas de criança.",
+   "legenda": "NO VARAL, / SETE ROUPAS / *DE CRIANÇA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 24.08,
+   "arquivo": "voz/elevenlabs/censo4/08-narrador.mp3",
+   "limite": 26.52,
+   "fala": "[low, uneasy] Uma era de menino.",
+   "legenda": "UMA ERA / *DE MENINO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 26.17,
+   "arquivo": "voz/elevenlabs/censo4/09-narrador.mp3",
+   "limite": 30.27,
+   "fala": "[low] Na janta, ela pôs nove pratos.",
+   "legenda": "NA JANTA, / ELA PÔS / *NOVE PRATOS*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 30.08,
+   "arquivo": "voz/elevenlabs/censo4/10-narrador.mp3",
+   "limite": 34.1,
+   "fala": "[low, slow] O nono, ela levou pro quartinho dos fundos. Com cadeado por fora.",
+   "legenda": "O NONO, / ELA LEVOU / PRO QUARTINHO DOS FUNDOS. / *COM CADEADO POR FORA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "tonico",
+   "inicio": 33.75,
+   "arquivo": "voz/elevenlabs/censo4/11-tonico.mp3",
+   "limite": 36.52,
+   "fala": "[childlike, whimpering, afraid] Mãe... tá começando.",
+   "legenda": "MÃE... / *TÁ COMEÇANDO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "cida",
+   "inicio": 36.25,
+   "arquivo": "voz/elevenlabs/censo4/12-cida.mp3",
+   "limite": 40.68,
+   "fala": "[quiet, heavy] Hoje ele faz treze anos. E é quinta pra sexta.",
+   "legenda": "HOJE ELE FAZ / TREZE ANOS. / E É *QUINTA PRA SEXTA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "cida",
+   "inicio": 40.33,
+   "arquivo": "voz/elevenlabs/censo4/13-cida.mp3",
+   "limite": 45.35,
+   "fala": "[firm, whispering] O senhor dorme no paiol. Tranca por dentro. E não abre. Nem se chorar.",
+   "legenda": "O SENHOR DORME / NO PAIOL. / TRANCA POR DENTRO. / E NÃO ABRE. / *NEM SE CHORAR*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 45.08,
+   "arquivo": "voz/elevenlabs/censo4/14-narrador.mp3",
+   "limite": 49.43,
+   "fala": "[low, storytelling] A lenda diz: menino que nasce depois de seis meninas vira lobisomem.",
+   "legenda": "A LENDA DIZ: / MENINO QUE NASCE / DEPOIS DE SEIS MENINAS / *VIRA LOBISOMEM*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 49.08,
+   "arquivo": "voz/elevenlabs/censo4/15-narrador.mp3",
+   "limite": 52.85,
+   "fala": "[low] Aos treze anos. Toda quinta pra sexta.",
+   "legenda": "AOS TREZE ANOS. / TODA *QUINTA PRA SEXTA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 52.5,
+   "arquivo": "voz/elevenlabs/censo4/16-narrador.mp3",
+   "limite": 56.43,
+   "fala": "[low] Ele rola na terra onde os bichos deitam.",
+   "legenda": "ELE ROLA NA TERRA / *ONDE OS BICHOS DEITAM*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 56.08,
+   "arquivo": "voz/elevenlabs/censo4/17-narrador.mp3",
+   "limite": 60.02,
+   "fala": "[low] Corre sete encruzilhadas antes do galo cantar.",
+   "legenda": "CORRE SETE ENCRUZILHADAS / *ANTES DO GALO CANTAR*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 59.75,
+   "arquivo": "voz/elevenlabs/censo4/18-narrador.mp3",
+   "limite": 65.6,
+   "fala": "[low, slow] Só tem um jeito de impedir: a irmã mais velha ser madrinha dele no batismo.",
+   "legenda": "SÓ TEM UM JEITO / DE IMPEDIR: / A IRMÃ MAIS VELHA / SER *MADRINHA DELE* / NO BATISMO.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "dorinha",
+   "inicio": 65.25,
+   "arquivo": "voz/elevenlabs/censo4/19-dorinha.mp3",
+   "limite": 69.35,
+   "fala": "[bitter, quiet] A mais velha sou eu. Mas a mãe chamou a comadre.",
+   "legenda": "A MAIS VELHA / SOU EU. / MAS A MÃE / *CHAMOU A COMADRE*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 69.08,
+   "arquivo": "voz/elevenlabs/censo4/20-narrador.mp3",
+   "limite": 70.85,
+   "fala": "[surprised, quiet] Por quê?",
+   "legenda": "POR QUÊ?",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "dorinha",
+   "inicio": 70.5,
+   "arquivo": "voz/elevenlabs/censo4/21-dorinha.mp3",
+   "limite": 75.02,
+   "fala": "[sad, quiet] Eu tinha doze anos. Ela achou que eu era nova demais.",
+   "legenda": "EU TINHA / DOZE ANOS. / ELA ACHOU / QUE EU ERA / *NOVA DEMAIS*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 74.67,
+   "arquivo": "voz/elevenlabs/censo4/22-narrador.mp3",
+   "limite": 78.43,
+   "fala": "[low, tense] Meia-noite. Um cadeado caiu no chão.",
+   "legenda": "MEIA-NOITE. / *UM CADEADO* / CAIU NO CHÃO.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 78.08,
+   "arquivo": "voz/elevenlabs/censo4/23-narrador.mp3",
+   "limite": 81.85,
+   "fala": "[low, tense] Os cachorros se enfiaram embaixo do fogão.",
+   "legenda": "OS CACHORROS / SE ENFIARAM / *EMBAIXO DO FOGÃO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 81.5,
+   "arquivo": "voz/elevenlabs/censo4/24-narrador.mp3",
+   "limite": 86.43,
+   "fala": "[whispering, tense] No curral, alguma coisa rolava na poeira. E levantava maior.",
+   "legenda": "NO CURRAL, / ALGUMA COISA / ROLAVA NA POEIRA. / *E LEVANTAVA MAIOR*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 86.08,
+   "arquivo": "voz/elevenlabs/censo4/25-narrador.mp3",
+   "limite": 89.77,
+   "fala": "[whispering] Veio até o paiol. Fungou a fresta.",
+   "legenda": "VEIO ATÉ O PAIOL. / *FUNGOU A FRESTA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 89.5,
+   "arquivo": "voz/elevenlabs/censo4/26-narrador.mp3",
+   "limite": 93.02,
+   "fala": "[whispering, relieved] Parou. E foi embora ganindo.",
+   "legenda": "PAROU. / E FOI EMBORA / *GANINDO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "nilo",
+   "inicio": 92.75,
+   "arquivo": "voz/elevenlabs/censo4/27-nilo.mp3",
+   "limite": 96.43,
+   "fala": "[shouting, excited, far away] Tem onça no pasto! Hoje eu pego ela!",
+   "legenda": "TEM ONÇA NO PASTO! / *HOJE EU PEGO ELA!*",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 96.08,
+   "arquivo": "voz/elevenlabs/censo4/28-narrador.mp3",
+   "limite": 99.18,
+   "fala": "[low, tense] Dois tiros. E um ganido, lá no escuro.",
+   "legenda": "DOIS TIROS. / *E UM GANIDO*, / LÁ NO ESCURO.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 98.92,
+   "arquivo": "voz/elevenlabs/censo4/29-narrador.mp3",
+   "limite": 102.43,
+   "fala": "[whispering, scared] Quatro da manhã, bateram na porta.",
+   "legenda": "QUATRO DA MANHÃ, / *BATERAM NA PORTA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "tonico",
+   "inicio": 102.08,
+   "arquivo": "voz/elevenlabs/censo4/30-tonico.mp3",
+   "limite": 105.43,
+   "fala": "[childlike, crying softly] Moço... abre. Tô com frio.",
+   "legenda": "MOÇO... ABRE. / *TÔ COM FRIO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 105.08,
+   "arquivo": "voz/elevenlabs/censo4/31-narrador.mp3",
+   "limite": 109.43,
+   "fala": "[whispering, tense] Não abre, ela tinha dito. A lanterna do Nilo vinha vindo.",
+   "legenda": "NÃO ABRE, / ELA TINHA DITO. / A LANTERNA DO NILO / *VINHA VINDO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 109.08,
+   "arquivo": "voz/elevenlabs/censo4/32-narrador.mp3",
+   "limite": 110.93,
+   "fala": "[low, firm] Eu abri.",
+   "legenda": "*EU ABRI.*",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 110.5,
+   "arquivo": "voz/elevenlabs/censo4/33-narrador.mp3",
+   "limite": 116.1,
+   "fala": "[low, tender] Um menino, coberto de terra vermelha, sangrando no ombro. Enrolei ele no meu colete do censo.",
+   "legenda": "UM MENINO, / COBERTO DE TERRA VERMELHA, / *SANGRANDO NO OMBRO*. / ENROLEI ELE / NO MEU COLETE DO CENSO.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "nilo",
+   "inicio": 115.67,
+   "arquivo": "voz/elevenlabs/censo4/34-nilo.mp3",
+   "limite": 118.93,
+   "fala": "[out of breath, rough] Acertei de raspão. Viu o bicho, moço?",
+   "legenda": "ACERTEI DE RASPÃO. / *VIU O BICHO, MOÇO?*",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 118.67,
+   "arquivo": "voz/elevenlabs/censo4/35-narrador.mp3",
+   "limite": 121.1,
+   "fala": "[calm, lying] Aqui, só eu.",
+   "legenda": "AQUI, / *SÓ EU*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 120.75,
+   "arquivo": "voz/elevenlabs/censo4/36-narrador.mp3",
+   "limite": 124.35,
+   "fala": "[low, warm] De manhã, a Dona Cida chegou correndo.",
+   "legenda": "DE MANHÃ, / A DONA CIDA / *CHEGOU CORRENDO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "cida",
+   "inicio": 124.08,
+   "arquivo": "voz/elevenlabs/censo4/37-cida.mp3",
+   "limite": 128.35,
+   "fala": "[crying, relieved] Antônio. Treze anos. Põe ele na ficha.",
+   "legenda": "ANTÔNIO. / TREZE ANOS. / *PÕE ELE NA FICHA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 128.08,
+   "arquivo": "voz/elevenlabs/censo4/38-narrador.mp3",
+   "limite": 132.43,
+   "fala": "[low, quiet] O tiro de raspão tinha quebrado a sina.",
+   "legenda": "O TIRO DE RASPÃO / *TINHA QUEBRADO / A SINA*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 132.17,
+   "arquivo": "voz/elevenlabs/censo4/39-narrador.mp3",
+   "limite": 137.68,
+   "fala": "[low, slow] A lenda diz que a sina passa pra quem se suja do sangue. E o sangue tava no meu colete.",
+   "legenda": "A LENDA DIZ / QUE A SINA PASSA / PRA QUEM SE SUJA / DO SANGUE. / *E O SANGUE TAVA / NO MEU COLETE*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "narrador",
+   "inicio": 137.17,
+   "arquivo": "voz/elevenlabs/censo4/40-narrador.mp3",
+   "limite": 142.27,
+   "fala": "[low, calm] Linha nove. Antônio, o Tonico. Mora aqui desde setenta e oito.",
+   "legenda": "LINHA NOVE. / ANTÔNIO, O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.",
+   "pausa_max": 0.35
+  },
+  {
+   "personagem": "tonico",
+   "inicio": 145.17,
+   "arquivo": "voz/elevenlabs/censo4/41-tonico.mp3",
+   "limite": 148.93,
+   "fala": "[childlike, curious, quiet] Moço... o senhor não tem cheiro de nada.",
+   "legenda": "MOÇO... / O SENHOR / *NÃO TEM CHEIRO DE NADA*.",
+   "pausa_max": 0.35
+  }
+ ]
+}
