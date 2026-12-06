@@ -5,7 +5,9 @@ Canal de terror no TikTok (@fitamaldita1989). Séries: Prédio 42 e Censo 1991 (
 ## Três regras de vídeo curto (valem para todo roteiro)
 1. **Frases faladas curtas:** no máximo ~10 palavras por frase. Fala longa vira duas ou três frases.
 2. **Algo novo a cada 3–5 s:** um corte, um texto na tela ou uma virada na fala. Nunca mais de 5 s parado.
-3. **Sem som também funciona:** o texto na tela (legendas em blocos de até 3 palavras, títulos, contadores, bilhetes, fichas) conta a história sozinho.
+3. **Sem som também funciona:** o texto na tela (legendas, títulos, contadores, bilhetes, fichas) conta a história sozinho.
+   - Legendas em blocos curtos, de preferência com 3 palavras, mas sem forçar: o bloco pode ter 4 ou 5 palavras quando o corte separaria um nome, uma data ou uma expressão (nunca "MATO / GROSSO", "QUINTA PRA / SEXTA"). Vale o que soar mais natural, e não se muda a fala só pra caber em 3 palavras.
+   - Cortar onde a fala respira: na pontuação ou antes de "que", "onde", "e", "mas". Nunca terminar o bloco em "de", "do", "o", "a", "e", "que", e evitar bloco de uma palavra solta (só quando a palavra pesa sozinha, como "PAROU.").
 
 ## Regras do canal
 - Gancho com ação ou imagem forte no primeiro quadro; palavra de busca escrita na tela nos 3 primeiros segundos.

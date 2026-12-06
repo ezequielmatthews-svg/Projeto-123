@@ -95,7 +95,7 @@ def build(slug, L, teaser, caps, sections, sub_p, beats):
   else {   // automático: fecha o bloco em pontuação ou com 3 palavras, mas não depois de palavra de ligação
     const LIG = /^(A|O|AS|OS|DE|DA|DO|DAS|DOS|E|EM|NA|NO|UM|UMA|COM|PRO|PRA|SE|QUE|POR|NEM|MEU|MINHA)$/;
     let s0 = 0; words.forEach((wd, i) => { const n = i - s0 + 1, pont = /[.?!,:]$/.test(wd.w), lig = LIG.test(wd.w.replace(/[^A-ZÀ-Ú]/g, ''));
-      if (i === words.length - 1 || pont || (n >= 3 && !lig) || n >= 4) { blocks.push([s0, i + 1]); s0 = i + 1; } });
+      if (i === words.length - 1 || pont || (n >= 3 && !lig) || n >= 5) { blocks.push([s0, i + 1]); s0 = i + 1; } });
   }
   const pesos = blocks.map(([x, y]) => words.slice(x, y).reduce((m, wd) => m + wd.w.length + 2, 0)), tot = pesos.reduce((m, v) => m + v, 0);
   let idx = 0, acc = 0; const fr = (t - a) / Math.max(1, b - a) * tot;
@@ -117,51 +117,51 @@ def build(slug, L, teaser, caps, sections, sub_p, beats):
     open('terror/%s.html' % slug, 'w', encoding='utf-8').write(s)
     print('ok', slug, len(s))
 
-build('censo4', 3552, False, """  [5, 62, 'NÃO ABRE. / NEM SE / *ELE CHORAR*.', 'cida'],
-  [86, 172, 'CASA QUATRO. / MATO GROSSO, / AGOSTO DE *1991*.', 'narrador'],
+build('censo4', 3552, False, """  [5, 62, 'NÃO ABRE. / NEM SE *ELE CHORAR*.', 'cida'],
+  [86, 172, 'CASA QUATRO. / MATO GROSSO, / AGOSTO DE *NOVENTA E UM*.', 'narrador'],
   [178, 266, 'ERA ÉPOCA / DE QUEIMADA. / O CÉU TINHA / *COR DE FERRUGEM*.', 'narrador'],
   [272, 328, 'BOA TARDE. / QUANTAS PESSOAS / MORAM AQUI?', 'narrador'],
-  [334, 412, 'OITO. / EU, O TIÃO / E *SEIS MENINAS*.', 'cida'],
+  [334, 412, 'OITO. / EU, O TIÃO / E *AS SEIS MENINAS*.', 'cida'],
   [420, 490, 'ESCREVI / *OITO LINHAS*.', 'narrador'],
   [496, 572, 'NO VARAL, / SETE ROUPAS / *DE CRIANÇA*.', 'narrador'],
   [578, 622, 'UMA ERA / *DE MENINO*.', 'narrador'],
   [628, 712, 'NA JANTA, / ELA PÔS / *NOVE PRATOS*.', 'narrador'],
-  [722, 804, 'O NONO, / ELA LEVOU / PRO QUARTINHO / DOS FUNDOS. / *COM CADEADO / POR FORA*.', 'narrador'],
+  [722, 804, 'O NONO, / ELA LEVOU / PRO QUARTINHO DOS FUNDOS. / *COM CADEADO POR FORA*.', 'narrador'],
   [810, 862, 'MÃE... / *TÁ COMEÇANDO*.', 'tonico'],
-  [870, 962, 'HOJE ELE FAZ / TREZE ANOS. / E É / *QUINTA PRA SEXTA*.', 'cida'],
+  [870, 962, 'HOJE ELE FAZ / TREZE ANOS. / E É *QUINTA PRA SEXTA*.', 'cida'],
   [968, 1074, 'O SENHOR DORME / NO PAIOL. / TRANCA POR DENTRO. / E NÃO ABRE. / *NEM SE CHORAR*.', 'cida'],
-  [1082, 1172, 'A LENDA DIZ: / O MENINO / QUE NASCE / DEPOIS / DE SEIS MENINAS / *VIRA LOBISOMEM*.', 'narrador'],
-  [1178, 1254, 'AOS TREZE ANOS. / TODA / *QUINTA PRA SEXTA*.', 'narrador'],
-  [1260, 1340, 'ELE ROLA / NO CURRAL, / *NA POEIRA*.', 'narrador'],
-  [1346, 1426, 'CORRE / SETE SÍTIOS / *ANTES DE AMANHECER*.', 'narrador'],
-  [1434, 1560, 'SÓ TEM / UM JEITO / DE IMPEDIR: / A MAIS VELHA / DAS IRMÃS / SER *MADRINHA DELE* / NO BATISMO.', 'narrador'],
+  [1082, 1172, 'A LENDA DIZ / QUE O MENINO / QUE NASCE / DEPOIS DE SEIS MENINAS / *VIRA LOBISOMEM*.', 'narrador'],
+  [1178, 1254, 'AOS TREZE ANOS. / TODA *QUINTA PRA SEXTA*.', 'narrador'],
+  [1260, 1340, 'ELE ROLA NA TERRA / *ONDE O BURRO DEITA*.', 'narrador'],
+  [1346, 1426, 'CORRE SETE SÍTIOS / *ANTES DO GALO CANTAR*.', 'narrador'],
+  [1434, 1560, 'SÓ TEM UM JEITO / DE IMPEDIR: / A IRMÃ MAIS VELHA / SER *MADRINHA DELE* / NO BATISMO.', 'narrador'],
   [1566, 1650, 'A MAIS VELHA / SOU EU. / MAS A MÃE / *CHAMOU A COMADRE*.', 'dorinha'],
   [1658, 1686, 'POR QUÊ?', 'narrador'],
   [1692, 1786, 'EU TINHA / DOZE ANOS. / ELA ACHOU / QUE EU ERA / *NOVA DEMAIS*.', 'dorinha'],
   [1792, 1868, 'MEIA-NOITE. / *UM CADEADO* / CAIU NO CHÃO.', 'narrador'],
   [1874, 1950, 'OS CACHORROS / SE ENFIARAM / *EMBAIXO DO FOGÃO*.', 'narrador'],
   [1956, 2060, 'NO CURRAL, / ALGUMA COISA / ROLAVA NA POEIRA. / *E LEVANTAVA MAIOR*.', 'narrador'],
-  [2066, 2140, 'VEIO / ATÉ O PAIOL. / *FUNGOU A FRESTA*.', 'narrador'],
+  [2066, 2140, 'VEIO ATÉ O PAIOL. / *FUNGOU A FRESTA*.', 'narrador'],
   [2148, 2218, 'PAROU. / E FOI EMBORA / *GANINDO*.', 'narrador'],
-  [2226, 2300, 'TEM ONÇA / NO PASTO! / HOJE / *EU PEGO ELA!*', 'nilo'],
+  [2226, 2300, 'TEM ONÇA NO PASTO! / *HOJE EU PEGO ELA!*', 'nilo'],
   [2306, 2366, 'LANTERNA NO PASTO. / *ESPINGARDA ENGATILHADA*.', 'narrador'],
   [2374, 2444, 'QUATRO DA MANHÃ, / *BATERAM NA PORTA*.', 'narrador'],
-  [2450, 2516, 'MOÇO... / ABRE. / *TÔ COM FRIO*.', 'tonico'],
-  [2522, 2612, 'NÃO ABRE, / ELA TINHA DITO. / O NILO, / DE LANTERNA, / *VINHA VINDO*.', 'narrador'],
+  [2450, 2516, 'MOÇO... ABRE. / *TÔ COM FRIO*.', 'tonico'],
+  [2522, 2612, 'NÃO ABRE, / ELA TINHA DITO. / A LANTERNA DO NILO / *VINHA VINDO*.', 'narrador'],
   [2618, 2648, '*EU ABRI.*', 'narrador'],
-  [2652, 2772, 'UM MENINO / COBERTO / DE TERRA VERMELHA. / ENROLEI ELE / *NO MEU COLETE*.', 'narrador'],
+  [2652, 2772, 'UM MENINO, / COBERTO DE TERRA VERMELHA. / ENROLEI ELE / *NO MEU COLETE DO CENSO*.', 'narrador'],
   [2776, 2840, 'VIU O BICHO, / *MOÇO DO CENSO*?', 'nilo'],
   [2848, 2892, 'AQUI, / *SÓ EU*.', 'narrador'],
   [2898, 2970, 'DE MANHÃ, / A DONA CIDA / *CHEGOU CORRENDO*.', 'narrador'],
-  [2978, 3066, 'ANTÔNIO. / TREZE ANOS. / *PÕE ELE / NA FICHA*.', 'cida'],
-  [3074, 3164, 'A DORINHA / COBRIU ELE / COM O CASACO. / *COMO MADRINHA*.', 'narrador'],
-  [3172, 3280, 'LINHA NOVE. / ANTÔNIO, / O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.', 'narrador'],
-  [3364, 3440, 'MOÇO... / O SENHOR / *NÃO TEM CHEIRO*.', 'tonico'],""",
+  [2978, 3066, 'ANTÔNIO. / TREZE ANOS. / *PÕE ELE NA FICHA*.', 'cida'],
+  [3074, 3164, 'A DORINHA / COBRIU ELE / COM O CASACO DELA. / *COMO MADRINHA*.', 'narrador'],
+  [3172, 3280, 'LINHA NOVE. / ANTÔNIO, O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.', 'narrador'],
+  [3364, 3440, 'MOÇO... / O SENHOR / *NÃO TEM CHEIRO DE NADA*.', 'tonico'],""",
       "[[0, 84, 'FLASH'], [84, 624, 'A CASA 4'], [624, 1080, 'O QUARTINHO'], [1080, 1564, 'A LENDA'], [1564, 1790, 'A MADRINHA'], [1790, 2220, 'A NOITE'], [2220, 2894, 'A PORTA'], [2894, 3168, 'A MANHÃ'], [3168, 3446, 'A FICHA'], [3446, 3552, 'PRÓXIMA CASA']]",
       'Fita Maldita · Censo 1991 · casa 4 (domicílio nº 004) · Mato Grosso, sítio no cerrado · 9:16, 1080×1920, 148 s',
       '''      <li class="hot"><b>0–3 s</b><span>Flash-forward: a porta do paiol tremendo, unhas riscando a madeira, um olho amarelo na fresta. LOBISOMEM · NUNCA ABRA SE CHORAR. 11 HORAS ANTES.</span></li>
       <li><b>3–26 s</b><span>Estrada vermelha, queimada, céu de ferrugem. Dona Cida e as seis meninas: “Oito.” A ficha com oito linhas. No varal, sete roupas de criança; uma de menino.</span></li>
       <li><b>26–45 s</b><span>A janta: PRATOS 1→9. O nono vai pro quartinho com cadeado. “Mãe... tá começando.” “Hoje ele faz treze anos.” “Não abre. Nem se chorar.”</span></li>
-      <li><b>45–75 s</b><span>A lenda: o menino que nasce depois de seis meninas, a poeira do curral, sete sítios. A foto do batizado: a madrinha devia ser a Dorinha, que tinha doze anos.</span></li>
+      <li><b>45–75 s</b><span>A lenda: o menino que nasce depois de seis meninas, a terra onde o burro deita, sete sítios. A foto do batizado: a madrinha devia ser a Dorinha, que tinha doze anos.</span></li>
       <li><b>75–120 s</b><span>A noite: o cadeado cai, os cachorros sob o fogão, a coisa no curral, o olho na fresta. O Nilo caçando “onça”. 4h: “Moço... abre. Tô com frio.” Ele abre e esconde o menino no colete.</span></li>
       <li class="hot"><b>120–148 s</b><span>De manhã: a Cida chora; a Dorinha cobre o irmão com o casaco, como madrinha. Na ficha: 9, linha nove ANTÔNIO · 1978; na linha 10, apagado, VALDIR R. SOUZA · SEMPRE. “O senhor não tem cheiro de nada.” Próxima casa: Rio Grande do Sul.</span></li>''')
