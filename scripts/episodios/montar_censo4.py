@@ -39,8 +39,8 @@ base = sub(base, "HW('5', 368, 146, o.seis ? 1 : sat(k * 1.6 - .5), 22);", """HW
       HW('1978', 340, 388, sat((t - o.t0 - 2.3) / .5), 12);
     }
     if (o.dez) {   // a linha 10, apagadinha: o nome inteiro dele; em "mora aqui desde", em outra letra, SEMPRE
-      HW('VALDIR R. SOUZA', 150, 413, sat((t - 137.6) / 1.4), 12, 'rgba(34,49,94,.38)');
-      const ks = sat((t - 138.6) / 1.0), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));
+      HW('VALDIR R. SOUZA', 150, 413, sat((t - 142.6) / 1.4), 12, 'rgba(34,49,94,.38)');
+      const ks = sat((t - 143.6) / 1.0), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));
       if (ks > 0) { c.save(); c.globalAlpha = .55; c.font = '15px "Permanent Marker", cursive'; c.fillStyle = '#7a1018'; c.textBaseline = 'middle'; c.translate(338, 414); c.rotate(-.06); c.fillText(word, 0, 0); c.restore(); }
     }""")
 base = sub(base, "if (!o.cracha && (o.seis ? t < o.t0 + 2 : k < 1)) {", "if (!o.cracha && !o.dez && (o.nove ? t > o.t0 - .2 && t < o.t0 + 2.8 : k < 1)) {")
@@ -48,7 +48,7 @@ base = sub(base, "const px = o.seis ? (t < o.t0 + .7 ? 380 : 150 + 204 * sat((t 
                  "const px = o.nove ? (t < o.t0 + .8 ? 380 : t < o.t0 + 2.3 ? 150 + 140 * sat((t - o.t0 - .8) / 1.4) : 340 + 40 * sat((t - o.t0 - 2.3) / .5)) : 200 + (k * 240) % 200, py = o.nove ? (t < o.t0 + .8 ? 150 : 388) : 188 + Math.floor(k * 8) * 25;")
 # o mapa: do Mato Grosso pro Rio Grande do Sul
 base = sub(base, "c.fillText('MINAS GERAIS', 430, 380); c.fillText('GOIÁS', 90, 70);", "c.fillText('MATO GROSSO', 420, 60); c.fillText('RIO GRANDE DO SUL', 170, 395);")
-base = sub(base, "const t = d / FPS, k = sat((t - 58.5) / 1.4);", "const t = d / FPS, k = sat((t - 143.8) / 1.4);")
+base = sub(base, "const t = d / FPS, k = sat((t - 58.5) / 1.4);", "const t = d / FPS, k = sat((t - 148.8) / 1.4);")
 base = sub(base, "x = lerp(420, 110, u), y = lerp(330, 110, u) - Math.sin(u * Math.PI) * 50;", "x = lerp(400, 140, u), y = lerp(90, 326, u) - Math.sin(u * Math.PI) * 50;")
 base = sub(base, "cel(circ(420, 330, 7, 7, 8), '#555', null, 1812, { lw: 1.6 });", "cel(circ(400, 90, 7, 7, 8), '#555', null, 1812, { lw: 1.6 });")
 base = sub(base, "cel(circ(110, 98, 11, 11, 10), '#d02028', '#9a1018', 1813, { lw: 2, sh: 2 }); stroke([[110, 108], [110, 128]], 2.4, 1814);",
@@ -56,7 +56,7 @@ base = sub(base, "cel(circ(110, 98, 11, 11, 10), '#d02028', '#9a1018', 1813, { l
 # textos da câmera
 cam = sub(cam, "T2('JÁ ACORDOU SEM', LW / 2, WIN.y + 44, 26, '#fff'); T2('CONSEGUIR SE MEXER?', LW / 2, WIN.y + 76, 26, '#ff2a3d');",
                "T2('LOBISOMEM', LW / 2, WIN.y + 46, 34, '#ff2a3d', 'Creepster, Bungee, Impact, sans-serif'); T2('NUNCA ABRA SE CHORAR', LW / 2, WIN.y + 84, 22, '#fff');")
-cam = sub(cam, "const a = t - sec(58.4);", "const a = t - sec(143.6);")
+cam = sub(cam, "const a = t - sec(58.4);", "const a = t - sec(148.6);")
 cam = sub(cam, "T2('GOIÁS', LW / 2, WIN.y + 112, 52,", "T2('RIO GRANDE DO SUL', LW / 2, WIN.y + 112, 30,")
 cam = sub(cam, "T2('O HOMEM QUE', LW / 2, WIN.y + 176, 20, '#fff'); T2('NEM A TERRA QUIS', LW / 2, WIN.y + 204, 20, '#fff');",
                "T2('ACENDE UMA VELA', LW / 2, WIN.y + 176, 20, '#fff'); T2('PRO QUE SE PERDEU', LW / 2, WIN.y + 204, 20, '#fff');")
@@ -117,7 +117,7 @@ def build(slug, L, teaser, caps, sections, sub_p, beats):
     open('terror/%s.html' % slug, 'w', encoding='utf-8').write(s)
     print('ok', slug, len(s))
 
-build('censo4', 3552, False, """  [5, 62, 'NÃO ABRE. / NEM SE *ELE CHORAR*.', 'cida'],
+build('censo4', 3672, False, """  [5, 62, 'NÃO ABRE. / NEM SE *ELE CHORAR*.', 'cida'],
   [86, 172, 'CASA QUATRO. / MATO GROSSO, / AGOSTO DE *NOVENTA E UM*.', 'narrador'],
   [178, 266, 'ERA ÉPOCA / DE QUEIMADA. / O CÉU TINHA / *COR DE FERRUGEM*.', 'narrador'],
   [272, 328, 'BOA TARDE. / QUANTAS PESSOAS / MORAM AQUI?', 'narrador'],
@@ -144,24 +144,25 @@ build('censo4', 3552, False, """  [5, 62, 'NÃO ABRE. / NEM SE *ELE CHORAR*.', '
   [2066, 2140, 'VEIO ATÉ O PAIOL. / *FUNGOU A FRESTA*.', 'narrador'],
   [2148, 2218, 'PAROU. / E FOI EMBORA / *GANINDO*.', 'narrador'],
   [2226, 2300, 'TEM ONÇA NO PASTO! / *HOJE EU PEGO ELA!*', 'nilo'],
-  [2306, 2366, 'LANTERNA NO PASTO. / *ESPINGARDA ENGATILHADA*.', 'narrador'],
+  [2306, 2366, 'DOIS TIROS. / *E UM GANIDO*, / LÁ NO ESCURO.', 'narrador'],
   [2374, 2444, 'QUATRO DA MANHÃ, / *BATERAM NA PORTA*.', 'narrador'],
   [2450, 2516, 'MOÇO... ABRE. / *TÔ COM FRIO*.', 'tonico'],
   [2522, 2612, 'NÃO ABRE, / ELA TINHA DITO. / A LANTERNA DO NILO / *VINHA VINDO*.', 'narrador'],
   [2618, 2648, '*EU ABRI.*', 'narrador'],
-  [2652, 2772, 'UM MENINO, / COBERTO DE TERRA VERMELHA. / ENROLEI ELE / *NO MEU COLETE DO CENSO*.', 'narrador'],
-  [2776, 2840, 'VIU O BICHO, / *MOÇO DO CENSO*?', 'nilo'],
+  [2652, 2772, 'UM MENINO, / COBERTO DE TERRA VERMELHA, / *SANGRANDO NO OMBRO*. / ENROLEI ELE / NO MEU COLETE DO CENSO.', 'narrador'],
+  [2776, 2840, 'ACERTEI DE RASPÃO. / *VIU O BICHO, MOÇO?*', 'nilo'],
   [2848, 2892, 'AQUI, / *SÓ EU*.', 'narrador'],
   [2898, 2970, 'DE MANHÃ, / A DONA CIDA / *CHEGOU CORRENDO*.', 'narrador'],
   [2978, 3066, 'ANTÔNIO. / TREZE ANOS. / *PÕE ELE NA FICHA*.', 'cida'],
-  [3074, 3164, 'A DORINHA / COBRIU ELE / COM O CASACO DELA. / *COMO MADRINHA*.', 'narrador'],
-  [3172, 3280, 'LINHA NOVE. / ANTÔNIO, O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.', 'narrador'],
-  [3364, 3440, 'MOÇO... / O SENHOR / *NÃO TEM CHEIRO DE NADA*.', 'tonico'],""",
-      "[[0, 84, 'FLASH'], [84, 624, 'A CASA 4'], [624, 1080, 'O QUARTINHO'], [1080, 1564, 'A LENDA'], [1564, 1790, 'A MADRINHA'], [1790, 2220, 'A NOITE'], [2220, 2894, 'A PORTA'], [2894, 3168, 'A MANHÃ'], [3168, 3446, 'A FICHA'], [3446, 3552, 'PRÓXIMA CASA']]",
-      'Fita Maldita · Censo 1991 · casa 4 (domicílio nº 004) · Mato Grosso, sítio no cerrado · 9:16, 1080×1920, 148 s',
+  [3074, 3164, 'O TIRO DE RASPÃO / *TINHA QUEBRADO / A SINA*.', 'narrador'],
+  [3172, 3290, 'A LENDA DIZ / QUE A SINA PASSA / PRA QUEM SE SUJA / DO SANGUE. / *E O SANGUE TAVA / NO MEU COLETE*.', 'narrador'],
+  [3292, 3400, 'LINHA NOVE. / ANTÔNIO, O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.', 'narrador'],
+  [3484, 3560, 'MOÇO... / O SENHOR / *NÃO TEM CHEIRO DE NADA*.', 'tonico'],""",
+      "[[0, 84, 'FLASH'], [84, 624, 'A CASA 4'], [624, 1080, 'O QUARTINHO'], [1080, 1564, 'A LENDA'], [1564, 1790, 'A MADRINHA'], [1790, 2220, 'A NOITE'], [2220, 2894, 'A PORTA'], [2894, 3168, 'A MANHÃ'], [3168, 3288, 'O SANGUE'], [3288, 3566, 'A FICHA'], [3566, 3672, 'PRÓXIMA CASA']]",
+      'Fita Maldita · Censo 1991 · casa 4 (domicílio nº 004) · Mato Grosso, sítio no cerrado · 9:16, 1080×1920, 153 s',
       '''      <li class="hot"><b>0–3 s</b><span>Flash-forward: a porta do paiol tremendo, unhas riscando a madeira, um olho amarelo na fresta. LOBISOMEM · NUNCA ABRA SE CHORAR. 11 HORAS ANTES.</span></li>
       <li><b>3–26 s</b><span>Estrada vermelha, queimada, céu de ferrugem. Dona Cida e as seis meninas: “Oito.” A ficha com oito linhas. No varal, sete roupas de criança; uma de menino.</span></li>
       <li><b>26–45 s</b><span>A janta: PRATOS 1→9. O nono vai pro quartinho com cadeado. “Mãe... tá começando.” “Hoje ele faz treze anos.” “Não abre. Nem se chorar.”</span></li>
       <li><b>45–75 s</b><span>A lenda: o menino que nasce depois de seis meninas, a terra onde os bichos deitam, sete encruzilhadas. A foto do batizado: a madrinha devia ser a Dorinha, que tinha doze anos.</span></li>
-      <li><b>75–120 s</b><span>A noite: o cadeado cai, os cachorros sob o fogão, a coisa no curral, o olho na fresta. O Nilo caçando “onça”. 4h: “Moço... abre. Tô com frio.” Ele abre e esconde o menino no colete.</span></li>
-      <li class="hot"><b>120–148 s</b><span>De manhã: a Cida chora; a Dorinha cobre o irmão com o casaco, como madrinha. Na ficha: 9, linha nove ANTÔNIO · 1978; na linha 10, apagado, VALDIR R. SOUZA · SEMPRE. “O senhor não tem cheiro de nada.” Próxima casa: Rio Grande do Sul.</span></li>''')
+      <li><b>75–120 s</b><span>A noite: o cadeado cai, os cachorros sob o fogão, a coisa no curral, o olho na fresta. O Nilo caçando “onça”: dois tiros e um ganido. 4h: “Moço... abre. Tô com frio.” Ele abre: o menino sangrando no ombro; enrola ele no colete. “Acertei de raspão.”</span></li>
+      <li class="hot"><b>120–153 s</b><span>De manhã: a Cida chora; a Dorinha cobre o irmão com o casaco. O tiro de raspão quebrou a sina; a lenda diz que ela passa pra quem se suja do sangue, e o sangue ficou no colete do Valdir. Na ficha: 9, linha nove ANTÔNIO · 1978; na linha 10, apagado, VALDIR R. SOUZA · SEMPRE. “O senhor não tem cheiro de nada.” Próxima casa: Rio Grande do Sul.</span></li>''')

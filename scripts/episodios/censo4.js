@@ -6,7 +6,7 @@
 const CIDA_TALK = [[0.2, 2.6], [13.9, 17.2], [36.3, 44.8], [124.1, 127.8]];
 const DOR_TALK = [[65.3, 68.8], [70.5, 74.4]];
 const NILO_TALK = [[92.7, 95.8], [115.7, 118.4]];
-const TON_TALK = [[33.7, 35.9], [102.1, 104.8], [140.1, 143.3]];
+const TON_TALK = [[33.7, 35.9], [102.1, 104.8], [145.1, 148.3]];
 const VAL_TALK = [[11.3, 13.6], [69.0, 70.3], [118.7, 120.4]];
 const PRATOS = [26.5, 26.85, 27.2, 27.55, 27.9, 28.25, 28.6, 28.95, 29.5];   // os nove pratos indo pra mesa (o nono, sozinho, na ponta)
 const pratoN = t => PRATOS.filter(v => t >= v).length;
@@ -76,6 +76,14 @@ function fumaca(t, y0 = 40, k = 1, col = '170,150,130') {   // fumaça de queima
 function tabuas(x0, x1, y0, y1, id, cor = '#4a3828', sh = '#36281c', larg = 64) {
   for (let i = 0; x0 + i * larg < x1; i++) cel(dn([[x0 + i * larg, y0], [x0 + (i + 1) * larg - 6, y0], [x0 + (i + 1) * larg - 6, y1], [x0 + i * larg, y1]], 14), cor, sh, id + i, { sh: 3, lw: 1.4 });
 }
+function risco(B, k = 1) {   // o arranhão do tiro de raspão no ombro: um risco fino, sem gore
+  c.save(); c.globalAlpha = .85 * k; stroke(B.map([[34, 12], [50, 6], [58, 4]]), 2.2, 9100, '#b81c24', .2); c.restore();
+}
+function mancha(B, k = 1) {   // a mancha de sangue no colete
+  c.save(); c.globalAlpha = .55 * k; c.fillStyle = '#7a1018';   // mancha irregular, de pano que bebeu sangue
+  [[-46, 58, 9, 7], [-40, 64, 7, 6], [-52, 64, 6, 5], [-44, 70, 5, 6], [-38, 55, 4, 3], [-50, 52, 3, 3], [-42, 76, 2.5, 4]].forEach(([x, y, rx, ry]) => { const q = B.p(x, y), sc = Math.hypot(B.a, B.b); c.beginPath(); c.ellipse(q[0], q[1], rx * sc, ry * sc, .4, 0, 7); c.fill(); });
+  c.restore();
+}
 function olhosAmar(H, k = 1, r = 2.2) {
   c.save(); c.globalCompositeOperation = 'lighter';
   [[-11, -6], [11, -6]].forEach(([x, y]) => { const p = H.p(x, y); glow(p[0], p[1], 9 * k, 'rgba(255,200,60,.55)'); c.fillStyle = 'rgba(255,225,120,.9)'; c.beginPath(); c.arc(p[0], p[1], r * k, 0, 7); c.fill(); });
@@ -136,6 +144,7 @@ function drawPaiol(d, f, o, pass) {
     if (o.dedos) litW(270, 410, 160, 'rgba(150,170,220,.35)');
   } else {
     chama(new M().t(440, 418).s(.9), f, 1.1);
+    if (o.open && !o.nilo) { const T = new M().t(270, 330).s(1.0); risco(T); if (o.colete) mancha(T, sat((d / FPS - 112.0) / 1.5)); }
     if (o.eye && t > (o.eyeIn || 0) && t < (o.eyeOut || 1e9)) {   // um olho amarelo na fresta da esquerda, na altura de um homem
       const blink = (t % 2.6) > 2.45;
       if (!blink) { c.save(); c.globalCompositeOperation = 'lighter'; glow(157, 150, 16, 'rgba(255,200,60,.7)'); c.fillStyle = 'rgba(255,232,130,.95)'; c.beginPath(); c.ellipse(157, 150, 2.6, 3.4, 0, 0, 7); c.fill(); c.restore(); }
@@ -425,7 +434,7 @@ function drawAmanhecer(d, f, o, pass) {
     if (o.casaco) { bust(new M().t(390, 250).s(1.05), Object.assign({}, DORINHA, { d, look: -.9, lookY: .6 }), 7940); casaco(false); }
   } else if (pass === 'light') {
     litW(500, 60, 560, 'rgba(255,200,150,.35)');
-  } else if (o.casaco) casaco(true);
+  } else { const T = new M().t(270, 300).s(1.1); risco(T); mancha(T); if (o.casaco) casaco(true); }
 }
 
 // 16) o Tonico de perto, de manhã: os olhos ainda amarelos
@@ -435,10 +444,28 @@ function drawTonico(d, f, o, pass) {
     const g2 = c.createLinearGradient(0, -80, 0, 400); g2.addColorStop(0, '#8a8a90'); g2.addColorStop(1, '#d0a080'); c.fillStyle = g2; c.fillRect(-80, -80, 700, 560);
     bust(B, Object.assign({}, TONICO_PO, COLETE, { d, talk: talkingIn(d, TON_TALK), eye: 1.05, look: 0, lookY: 0, iris: '#8a6a20' }), 8000);
   } else if (pass === 'light') litW(450, 60, 520, 'rgba(255,210,160,.3)');
-  else { const t = d / FPS; if (t > 141.6) olhosAmar(B.t(0, -50), 1.0, 1.8); }
+  else { const t = d / FPS; if (t > 146.6) olhosAmar(B.t(0, -50), 1.0, 1.8); risco(B); }
 }
 
-const ENVS = { ficha: drawFicha, mapa: drawMapa, paiol: drawPaiol, estradaSeca: drawEstradaSeca, varanda: drawVaranda, varal: drawVaral, mesa4: drawMesa4, quartinho: drawQuartinho, cida: drawCida, lua: drawLua, curral: drawCurral, batizado: drawBatizado, dorinha: drawDorinha, valdir: drawValdir, fogao: drawFogao, pasto: drawPasto, amanhecer: drawAmanhecer, tonico: drawTonico };
+// 17) o colete do censo pendurado num prego do paiol, de manhã: o crachá e a mancha de sangue
+function drawColete(d, f, o, pass) {
+  const t = d / FPS, B = new M().t(270, 120).s(1.6);
+  const P1 = dn([[-60, 4], [-14, 6], [-20, 150], [-82, 150], [-76, 40]], 6), P2 = dn([[60, 4], [14, 6], [20, 150], [82, 150], [76, 40]], 6);
+  if (pass === 'base') {
+    rect(-80, -80, 700, 560, '#7a5a3e'); tabuas(-80, 640, -80, 480, 9200, '#8a6a4a', '#6e523a');
+    cel(circ(270, 112, 4, 4, 6), '#3a3a3a', null, 9220, { lw: 1 });                       // o prego
+    stroke([[270, 112], [B.p(-40, 4)[0], B.p(-40, 4)[1]]], 1.6, 9224, '#4a3a2a'); stroke([[270, 112], [B.p(40, 4)[0], B.p(40, 4)[1]]], 1.6, 9225, '#4a3a2a');   // pendurado pela gola
+    cel(B.map(dn([[-60, 4], [60, 4], [76, 40], [82, 150], [-82, 150], [-76, 40]], 6)), '#5e5040', '#4a3e30', 9226, { sh: 3, lw: 2 });   // o forro de dentro (as costas)
+    cel(B.map(P1), '#b9a37a', '#96825c', 9221, { sh: 4, lw: 2.4 }); cel(B.map(P2), '#b9a37a', '#96825c', 9222, { sh: 4, lw: 2.4 });
+    c.save(); const q = B.p(28, 40); c.translate(q[0], q[1]); c.rotate(-.08);               // o crachá preso no colete
+    cel(dn([[0, 0], [70, 0], [70, 44], [0, 44]], 6), '#f4f2ea', '#d8d4c8', 9223, { sh: 2, lw: 1.6 }); rect(3, 3, 64, 10, '#3a6a4a');
+    c.font = 'bold 8px "Courier New", monospace'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CENSO 1991', 35, 8);
+    c.fillStyle = '#222'; c.font = 'bold 9px "Courier New", monospace'; c.fillText('VALDIR R.', 35, 26); c.fillText('SOUZA', 35, 37); c.restore();
+  } else if (pass === 'light') {
+    litW(420, 40, 560, 'rgba(255,215,170,.4)');
+  } else mancha(B, 1);
+}
+const ENVS = { colete: drawColete,  ficha: drawFicha, mapa: drawMapa, paiol: drawPaiol, estradaSeca: drawEstradaSeca, varanda: drawVaranda, varal: drawVaral, mesa4: drawMesa4, quartinho: drawQuartinho, cida: drawCida, lua: drawLua, curral: drawCurral, batizado: drawBatizado, dorinha: drawDorinha, valdir: drawValdir, fogao: drawFogao, pasto: drawPasto, amanhecer: drawAmanhecer, tonico: drawTonico };
 const S = (a, b, env, cam, o = {}) => ({ a: sec(a), b: sec(b), env, cam, o });
 const D1 = 'AUG 15 1991', D2 = 'AUG 16 1991';
 const SHOTS = [
@@ -487,10 +514,11 @@ const SHOTS = [
   S(120.6, 124.0, 'amanhecer', [1.0, 270, 240, 1.1, 260, 245], { day: 1, sat: .3, clock: 6 * 60 + 5, date: D2 }),
   S(124.0, 128.0, 'amanhecer', [1.6, 180, 240, 1.9, 170, 230], { day: 1, sat: .3, close: 1, clock: 6 * 60 + 6, date: D2 }),
   S(128.0, 132.0, 'amanhecer', [1.0, 300, 240, 1.15, 310, 240], { day: 1, sat: .3, casaco: 1, clock: 6 * 60 + 7, date: D2 }),
-  S(132.0, 137.0, 'ficha', [1.3, 270, 250, 1.6, 260, 300], { day: 1, nove: 1, t0: 132.6, clock: 6 * 60 + 20, date: D2 }),
-  S(137.0, 140.0, 'ficha', [1.6, 260, 330, 2.2, 290, 380], { day: 1, nove: 1, dez: 1, t0: 132.6, clock: 6 * 60 + 21, date: D2 }),
-  S(140.0, 143.6, 'tonico', [1.0, 270, 230, 1.25, 270, 215], { day: 1, sat: .3, clock: 6 * 60 + 22, date: D2 }),
-  S(143.6, 148.0, 'mapa', [1.0, 270, 205, 1.05, 260, 200], { day: 1, sat: .1, noosd: 1, teaser: 1 }),
+  S(132.0, 137.0, 'colete', [1.1, 260, 230, 1.45, 230, 250], { day: 1, sat: .3, clock: 6 * 60 + 12, date: D2 }),
+  S(137.0, 142.0, 'ficha', [1.3, 270, 250, 1.6, 260, 300], { day: 1, nove: 1, t0: 137.6, clock: 6 * 60 + 20, date: D2 }),
+  S(142.0, 145.0, 'ficha', [1.6, 260, 330, 2.2, 290, 380], { day: 1, nove: 1, dez: 1, t0: 137.6, clock: 6 * 60 + 21, date: D2 }),
+  S(145.0, 148.6, 'tonico', [1.0, 270, 230, 1.25, 270, 215], { day: 1, sat: .3, clock: 6 * 60 + 22, date: D2 }),
+  S(148.6, 153.0, 'mapa', [1.0, 270, 205, 1.05, 260, 200], { day: 1, sat: .1, noosd: 1, teaser: 1 }),
 ];
 const shotAt = t => SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
 const TAPE_ON = t => false;

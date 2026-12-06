@@ -90,7 +90,7 @@ code { font-family: var(--font-mono); color: var(--amber); }
 
   <div class="side">
     <h1>Censo 1991 · O sétimo filho</h1>
-    <p>Fita Maldita · Censo 1991 · casa 4 (domicílio nº 004) · Mato Grosso, sítio no cerrado · 9:16, 1080×1920, 148 s</p>
+    <p>Fita Maldita · Censo 1991 · casa 4 (domicílio nº 004) · Mato Grosso, sítio no cerrado · 9:16, 1080×1920, 153 s</p>
 
     <div class="deck" role="group" aria-label="Controles">
       <button class="btn primary" id="play" type="button" aria-pressed="false">
@@ -121,8 +121,8 @@ code { font-family: var(--font-mono); color: var(--amber); }
       <li><b>3–26 s</b><span>Estrada vermelha, queimada, céu de ferrugem. Dona Cida e as seis meninas: “Oito.” A ficha com oito linhas. No varal, sete roupas de criança; uma de menino.</span></li>
       <li><b>26–45 s</b><span>A janta: PRATOS 1→9. O nono vai pro quartinho com cadeado. “Mãe... tá começando.” “Hoje ele faz treze anos.” “Não abre. Nem se chorar.”</span></li>
       <li><b>45–75 s</b><span>A lenda: o menino que nasce depois de seis meninas, a terra onde os bichos deitam, sete encruzilhadas. A foto do batizado: a madrinha devia ser a Dorinha, que tinha doze anos.</span></li>
-      <li><b>75–120 s</b><span>A noite: o cadeado cai, os cachorros sob o fogão, a coisa no curral, o olho na fresta. O Nilo caçando “onça”. 4h: “Moço... abre. Tô com frio.” Ele abre e esconde o menino no colete.</span></li>
-      <li class="hot"><b>120–148 s</b><span>De manhã: a Cida chora; a Dorinha cobre o irmão com o casaco, como madrinha. Na ficha: 9, linha nove ANTÔNIO · 1978; na linha 10, apagado, VALDIR R. SOUZA · SEMPRE. “O senhor não tem cheiro de nada.” Próxima casa: Rio Grande do Sul.</span></li>
+      <li><b>75–120 s</b><span>A noite: o cadeado cai, os cachorros sob o fogão, a coisa no curral, o olho na fresta. O Nilo caçando “onça”: dois tiros e um ganido. 4h: “Moço... abre. Tô com frio.” Ele abre: o menino sangrando no ombro; enrola ele no colete. “Acertei de raspão.”</span></li>
+      <li class="hot"><b>120–153 s</b><span>De manhã: a Cida chora; a Dorinha cobre o irmão com o casaco. O tiro de raspão quebrou a sina; a lenda diz que ela passa pra quem se suja do sangue, e o sangue ficou no colete do Valdir. Na ficha: 9, linha nove ANTÔNIO · 1978; na linha 10, apagado, VALDIR R. SOUZA · SEMPRE. “O senhor não tem cheiro de nada.” Próxima casa: Rio Grande do Sul.</span></li>
     </ol>
 
     <div class="export"><p>Gerar o MP4 para postar (vídeo + som): <code>npm run render:censo4</code> → <code>out/censo1991-lobisomem.mp4</code></p></div>
@@ -144,7 +144,7 @@ const R = EXPORT || qs.has('hd') ? 2 : 1;      // prévia em 540x960, exportaç�
 const LW = 540, LH = 960;                     // coordenadas lógicas (9:16)
 const W = LW * R, H = LH * R;
 const WIN = { x: 0, y: 165, w: 540, h: 405 };  // janela 4:3 da "fita" dentro do 9:16
-const FPS = 24, L = 3552;                     // 148.0 s
+const FPS = 24, L = 3672;                     // 153.0 s
 const TV_ON = 624;                            // a TV liga sozinha aos 26 s
 const BGS = EXPORT ? 5 : 3;                   // resolução da pintura de fundo (para os closes)
 const INK = '#120d16';
@@ -617,8 +617,8 @@ function drawFicha(d, f, o, pass) {
       HW('1978', 340, 388, sat((t - o.t0 - 2.3) / .5), 12);
     }
     if (o.dez) {   // a linha 10, apagadinha: o nome inteiro dele; em "mora aqui desde", em outra letra, SEMPRE
-      HW('VALDIR R. SOUZA', 150, 413, sat((t - 137.6) / 1.4), 12, 'rgba(34,49,94,.38)');
-      const ks = sat((t - 138.6) / 1.0), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));
+      HW('VALDIR R. SOUZA', 150, 413, sat((t - 142.6) / 1.4), 12, 'rgba(34,49,94,.38)');
+      const ks = sat((t - 143.6) / 1.0), word = 'SEMPRE'.slice(0, Math.ceil(ks * 6));
       if (ks > 0) { c.save(); c.globalAlpha = .55; c.font = '15px "Permanent Marker", cursive'; c.fillStyle = '#7a1018'; c.textBaseline = 'middle'; c.translate(338, 414); c.rotate(-.06); c.fillText(word, 0, 0); c.restore(); }
     }
     if (o.seis) {
@@ -781,7 +781,7 @@ function drawPeito(d, f, o, pass) {
 
 // 8) o mapa: a próxima casa
 function drawMapa(d, f, o, pass) {
-  const t = d / FPS, k = sat((t - 143.8) / 1.4);
+  const t = d / FPS, k = sat((t - 148.8) / 1.4);
   if (pass === 'base') {
     rect(-80, -80, 700, 560, '#d8c8a2');
     for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(120,90,50,.07)'; c.beginPath(); c.ellipse(h2(i, 7) * 600, h2(i, 8) * 420, 30 + h2(i, 9) * 50, 12, h2(i, 1) * 3, 0, 0, 7); c.fill(); }
@@ -808,7 +808,7 @@ function drawMapa(d, f, o, pass) {
 const CIDA_TALK = [[0.2, 2.6], [13.9, 17.2], [36.3, 44.8], [124.1, 127.8]];
 const DOR_TALK = [[65.3, 68.8], [70.5, 74.4]];
 const NILO_TALK = [[92.7, 95.8], [115.7, 118.4]];
-const TON_TALK = [[33.7, 35.9], [102.1, 104.8], [140.1, 143.3]];
+const TON_TALK = [[33.7, 35.9], [102.1, 104.8], [145.1, 148.3]];
 const VAL_TALK = [[11.3, 13.6], [69.0, 70.3], [118.7, 120.4]];
 const PRATOS = [26.5, 26.85, 27.2, 27.55, 27.9, 28.25, 28.6, 28.95, 29.5];   // os nove pratos indo pra mesa (o nono, sozinho, na ponta)
 const pratoN = t => PRATOS.filter(v => t >= v).length;
@@ -878,6 +878,14 @@ function fumaca(t, y0 = 40, k = 1, col = '170,150,130') {   // fumaça de queima
 function tabuas(x0, x1, y0, y1, id, cor = '#4a3828', sh = '#36281c', larg = 64) {
   for (let i = 0; x0 + i * larg < x1; i++) cel(dn([[x0 + i * larg, y0], [x0 + (i + 1) * larg - 6, y0], [x0 + (i + 1) * larg - 6, y1], [x0 + i * larg, y1]], 14), cor, sh, id + i, { sh: 3, lw: 1.4 });
 }
+function risco(B, k = 1) {   // o arranhão do tiro de raspão no ombro: um risco fino, sem gore
+  c.save(); c.globalAlpha = .85 * k; stroke(B.map([[34, 12], [50, 6], [58, 4]]), 2.2, 9100, '#b81c24', .2); c.restore();
+}
+function mancha(B, k = 1) {   // a mancha de sangue no colete
+  c.save(); c.globalAlpha = .55 * k; c.fillStyle = '#7a1018';   // mancha irregular, de pano que bebeu sangue
+  [[-46, 58, 9, 7], [-40, 64, 7, 6], [-52, 64, 6, 5], [-44, 70, 5, 6], [-38, 55, 4, 3], [-50, 52, 3, 3], [-42, 76, 2.5, 4]].forEach(([x, y, rx, ry]) => { const q = B.p(x, y), sc = Math.hypot(B.a, B.b); c.beginPath(); c.ellipse(q[0], q[1], rx * sc, ry * sc, .4, 0, 7); c.fill(); });
+  c.restore();
+}
 function olhosAmar(H, k = 1, r = 2.2) {
   c.save(); c.globalCompositeOperation = 'lighter';
   [[-11, -6], [11, -6]].forEach(([x, y]) => { const p = H.p(x, y); glow(p[0], p[1], 9 * k, 'rgba(255,200,60,.55)'); c.fillStyle = 'rgba(255,225,120,.9)'; c.beginPath(); c.arc(p[0], p[1], r * k, 0, 7); c.fill(); });
@@ -938,6 +946,7 @@ function drawPaiol(d, f, o, pass) {
     if (o.dedos) litW(270, 410, 160, 'rgba(150,170,220,.35)');
   } else {
     chama(new M().t(440, 418).s(.9), f, 1.1);
+    if (o.open && !o.nilo) { const T = new M().t(270, 330).s(1.0); risco(T); if (o.colete) mancha(T, sat((d / FPS - 112.0) / 1.5)); }
     if (o.eye && t > (o.eyeIn || 0) && t < (o.eyeOut || 1e9)) {   // um olho amarelo na fresta da esquerda, na altura de um homem
       const blink = (t % 2.6) > 2.45;
       if (!blink) { c.save(); c.globalCompositeOperation = 'lighter'; glow(157, 150, 16, 'rgba(255,200,60,.7)'); c.fillStyle = 'rgba(255,232,130,.95)'; c.beginPath(); c.ellipse(157, 150, 2.6, 3.4, 0, 0, 7); c.fill(); c.restore(); }
@@ -1227,7 +1236,7 @@ function drawAmanhecer(d, f, o, pass) {
     if (o.casaco) { bust(new M().t(390, 250).s(1.05), Object.assign({}, DORINHA, { d, look: -.9, lookY: .6 }), 7940); casaco(false); }
   } else if (pass === 'light') {
     litW(500, 60, 560, 'rgba(255,200,150,.35)');
-  } else if (o.casaco) casaco(true);
+  } else { const T = new M().t(270, 300).s(1.1); risco(T); mancha(T); if (o.casaco) casaco(true); }
 }
 
 // 16) o Tonico de perto, de manhã: os olhos ainda amarelos
@@ -1237,10 +1246,28 @@ function drawTonico(d, f, o, pass) {
     const g2 = c.createLinearGradient(0, -80, 0, 400); g2.addColorStop(0, '#8a8a90'); g2.addColorStop(1, '#d0a080'); c.fillStyle = g2; c.fillRect(-80, -80, 700, 560);
     bust(B, Object.assign({}, TONICO_PO, COLETE, { d, talk: talkingIn(d, TON_TALK), eye: 1.05, look: 0, lookY: 0, iris: '#8a6a20' }), 8000);
   } else if (pass === 'light') litW(450, 60, 520, 'rgba(255,210,160,.3)');
-  else { const t = d / FPS; if (t > 141.6) olhosAmar(B.t(0, -50), 1.0, 1.8); }
+  else { const t = d / FPS; if (t > 146.6) olhosAmar(B.t(0, -50), 1.0, 1.8); risco(B); }
 }
 
-const ENVS = { ficha: drawFicha, mapa: drawMapa, paiol: drawPaiol, estradaSeca: drawEstradaSeca, varanda: drawVaranda, varal: drawVaral, mesa4: drawMesa4, quartinho: drawQuartinho, cida: drawCida, lua: drawLua, curral: drawCurral, batizado: drawBatizado, dorinha: drawDorinha, valdir: drawValdir, fogao: drawFogao, pasto: drawPasto, amanhecer: drawAmanhecer, tonico: drawTonico };
+// 17) o colete do censo pendurado num prego do paiol, de manhã: o crachá e a mancha de sangue
+function drawColete(d, f, o, pass) {
+  const t = d / FPS, B = new M().t(270, 120).s(1.6);
+  const P1 = dn([[-60, 4], [-14, 6], [-20, 150], [-82, 150], [-76, 40]], 6), P2 = dn([[60, 4], [14, 6], [20, 150], [82, 150], [76, 40]], 6);
+  if (pass === 'base') {
+    rect(-80, -80, 700, 560, '#7a5a3e'); tabuas(-80, 640, -80, 480, 9200, '#8a6a4a', '#6e523a');
+    cel(circ(270, 112, 4, 4, 6), '#3a3a3a', null, 9220, { lw: 1 });                       // o prego
+    stroke([[270, 112], [B.p(-40, 4)[0], B.p(-40, 4)[1]]], 1.6, 9224, '#4a3a2a'); stroke([[270, 112], [B.p(40, 4)[0], B.p(40, 4)[1]]], 1.6, 9225, '#4a3a2a');   // pendurado pela gola
+    cel(B.map(dn([[-60, 4], [60, 4], [76, 40], [82, 150], [-82, 150], [-76, 40]], 6)), '#5e5040', '#4a3e30', 9226, { sh: 3, lw: 2 });   // o forro de dentro (as costas)
+    cel(B.map(P1), '#b9a37a', '#96825c', 9221, { sh: 4, lw: 2.4 }); cel(B.map(P2), '#b9a37a', '#96825c', 9222, { sh: 4, lw: 2.4 });
+    c.save(); const q = B.p(28, 40); c.translate(q[0], q[1]); c.rotate(-.08);               // o crachá preso no colete
+    cel(dn([[0, 0], [70, 0], [70, 44], [0, 44]], 6), '#f4f2ea', '#d8d4c8', 9223, { sh: 2, lw: 1.6 }); rect(3, 3, 64, 10, '#3a6a4a');
+    c.font = 'bold 8px "Courier New", monospace'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CENSO 1991', 35, 8);
+    c.fillStyle = '#222'; c.font = 'bold 9px "Courier New", monospace'; c.fillText('VALDIR R.', 35, 26); c.fillText('SOUZA', 35, 37); c.restore();
+  } else if (pass === 'light') {
+    litW(420, 40, 560, 'rgba(255,215,170,.4)');
+  } else mancha(B, 1);
+}
+const ENVS = { colete: drawColete,  ficha: drawFicha, mapa: drawMapa, paiol: drawPaiol, estradaSeca: drawEstradaSeca, varanda: drawVaranda, varal: drawVaral, mesa4: drawMesa4, quartinho: drawQuartinho, cida: drawCida, lua: drawLua, curral: drawCurral, batizado: drawBatizado, dorinha: drawDorinha, valdir: drawValdir, fogao: drawFogao, pasto: drawPasto, amanhecer: drawAmanhecer, tonico: drawTonico };
 const S = (a, b, env, cam, o = {}) => ({ a: sec(a), b: sec(b), env, cam, o });
 const D1 = 'AUG 15 1991', D2 = 'AUG 16 1991';
 const SHOTS = [
@@ -1289,10 +1316,11 @@ const SHOTS = [
   S(120.6, 124.0, 'amanhecer', [1.0, 270, 240, 1.1, 260, 245], { day: 1, sat: .3, clock: 6 * 60 + 5, date: D2 }),
   S(124.0, 128.0, 'amanhecer', [1.6, 180, 240, 1.9, 170, 230], { day: 1, sat: .3, close: 1, clock: 6 * 60 + 6, date: D2 }),
   S(128.0, 132.0, 'amanhecer', [1.0, 300, 240, 1.15, 310, 240], { day: 1, sat: .3, casaco: 1, clock: 6 * 60 + 7, date: D2 }),
-  S(132.0, 137.0, 'ficha', [1.3, 270, 250, 1.6, 260, 300], { day: 1, nove: 1, t0: 132.6, clock: 6 * 60 + 20, date: D2 }),
-  S(137.0, 140.0, 'ficha', [1.6, 260, 330, 2.2, 290, 380], { day: 1, nove: 1, dez: 1, t0: 132.6, clock: 6 * 60 + 21, date: D2 }),
-  S(140.0, 143.6, 'tonico', [1.0, 270, 230, 1.25, 270, 215], { day: 1, sat: .3, clock: 6 * 60 + 22, date: D2 }),
-  S(143.6, 148.0, 'mapa', [1.0, 270, 205, 1.05, 260, 200], { day: 1, sat: .1, noosd: 1, teaser: 1 }),
+  S(132.0, 137.0, 'colete', [1.1, 260, 230, 1.45, 230, 250], { day: 1, sat: .3, clock: 6 * 60 + 12, date: D2 }),
+  S(137.0, 142.0, 'ficha', [1.3, 270, 250, 1.6, 260, 300], { day: 1, nove: 1, t0: 137.6, clock: 6 * 60 + 20, date: D2 }),
+  S(142.0, 145.0, 'ficha', [1.6, 260, 330, 2.2, 290, 380], { day: 1, nove: 1, dez: 1, t0: 137.6, clock: 6 * 60 + 21, date: D2 }),
+  S(145.0, 148.6, 'tonico', [1.0, 270, 230, 1.25, 270, 215], { day: 1, sat: .3, clock: 6 * 60 + 22, date: D2 }),
+  S(148.6, 153.0, 'mapa', [1.0, 270, 205, 1.05, 260, 200], { day: 1, sat: .1, noosd: 1, teaser: 1 }),
 ];
 const shotAt = t => SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
 const TAPE_ON = t => false;
@@ -1315,7 +1343,7 @@ function camFX(t, f, o) {
   if (o.hook) { const k = Math.min(1, (t + 2) / 6); c.globalAlpha = k; T2('LOBISOMEM', LW / 2, WIN.y + 46, 34, '#ff2a3d', 'Creepster, Bungee, Impact, sans-serif'); T2('NUNCA ABRA SE CHORAR', LW / 2, WIN.y + 84, 22, '#fff'); c.globalAlpha = 1; }
   if (o.cta) { const s = 1 + .04 * Math.sin(t * .4); c.save(); c.translate(LW / 2, WIN.y + WIN.h - 44); c.scale(s, s); c.beginPath(); c.roundRect(-150, -20, 300, 40, 12); c.fillStyle = 'rgba(18,13,22,.88)'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#ff2a3d'; c.stroke(); c.restore(); T2('SEGUE PRA VER A PRÓXIMA CASA', LW / 2, WIN.y + WIN.h - 43, 14, '#fff'); }
   if (o.teaser) {
-    const a = t - sec(143.6);
+    const a = t - sec(148.6);
     T2('PRÓXIMA CASA:', LW / 2, WIN.y + 60, 24, '#fff');
     if (a > 8) T2('RIO GRANDE DO SUL', LW / 2, WIN.y + 112, 30, '#ff2a3d', 'Creepster, Bungee, Impact, sans-serif');
     if (a > 20) { T2('ACENDE UMA VELA', LW / 2, WIN.y + 176, 20, '#fff'); T2('PRO QUE SE PERDEU', LW / 2, WIN.y + 204, 20, '#fff'); }
@@ -1441,19 +1469,20 @@ const CAPS = NARR ? NARR.legendas : [
   [2066, 2140, 'VEIO ATÉ O PAIOL. / *FUNGOU A FRESTA*.', 'narrador'],
   [2148, 2218, 'PAROU. / E FOI EMBORA / *GANINDO*.', 'narrador'],
   [2226, 2300, 'TEM ONÇA NO PASTO! / *HOJE EU PEGO ELA!*', 'nilo'],
-  [2306, 2366, 'LANTERNA NO PASTO. / *ESPINGARDA ENGATILHADA*.', 'narrador'],
+  [2306, 2366, 'DOIS TIROS. / *E UM GANIDO*, / LÁ NO ESCURO.', 'narrador'],
   [2374, 2444, 'QUATRO DA MANHÃ, / *BATERAM NA PORTA*.', 'narrador'],
   [2450, 2516, 'MOÇO... ABRE. / *TÔ COM FRIO*.', 'tonico'],
   [2522, 2612, 'NÃO ABRE, / ELA TINHA DITO. / A LANTERNA DO NILO / *VINHA VINDO*.', 'narrador'],
   [2618, 2648, '*EU ABRI.*', 'narrador'],
-  [2652, 2772, 'UM MENINO, / COBERTO DE TERRA VERMELHA. / ENROLEI ELE / *NO MEU COLETE DO CENSO*.', 'narrador'],
-  [2776, 2840, 'VIU O BICHO, / *MOÇO DO CENSO*?', 'nilo'],
+  [2652, 2772, 'UM MENINO, / COBERTO DE TERRA VERMELHA, / *SANGRANDO NO OMBRO*. / ENROLEI ELE / NO MEU COLETE DO CENSO.', 'narrador'],
+  [2776, 2840, 'ACERTEI DE RASPÃO. / *VIU O BICHO, MOÇO?*', 'nilo'],
   [2848, 2892, 'AQUI, / *SÓ EU*.', 'narrador'],
   [2898, 2970, 'DE MANHÃ, / A DONA CIDA / *CHEGOU CORRENDO*.', 'narrador'],
   [2978, 3066, 'ANTÔNIO. / TREZE ANOS. / *PÕE ELE NA FICHA*.', 'cida'],
-  [3074, 3164, 'A DORINHA / COBRIU ELE / COM O CASACO DELA. / *COMO MADRINHA*.', 'narrador'],
-  [3172, 3280, 'LINHA NOVE. / ANTÔNIO, O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.', 'narrador'],
-  [3364, 3440, 'MOÇO... / O SENHOR / *NÃO TEM CHEIRO DE NADA*.', 'tonico'],
+  [3074, 3164, 'O TIRO DE RASPÃO / *TINHA QUEBRADO / A SINA*.', 'narrador'],
+  [3172, 3290, 'A LENDA DIZ / QUE A SINA PASSA / PRA QUEM SE SUJA / DO SANGUE. / *E O SANGUE TAVA / NO MEU COLETE*.', 'narrador'],
+  [3292, 3400, 'LINHA NOVE. / ANTÔNIO, O TONICO. / MORA AQUI DESDE / *SETENTA E OITO*.', 'narrador'],
+  [3484, 3560, 'MOÇO... / O SENHOR / *NÃO TEM CHEIRO DE NADA*.', 'tonico'],
 ];
 function drawCaption(g, t) {
   const cap = CAPS.find(([a, b]) => t >= a && t < b);
@@ -1662,7 +1691,7 @@ function wavBase64() {
 /* ============================================================
    FOLHA DE EXPOSIÇÃO
    ============================================================ */
-const SECTIONS = [[0, 84, 'FLASH'], [84, 624, 'A CASA 4'], [624, 1080, 'O QUARTINHO'], [1080, 1564, 'A LENDA'], [1564, 1790, 'A MADRINHA'], [1790, 2220, 'A NOITE'], [2220, 2894, 'A PORTA'], [2894, 3168, 'A MANHÃ'], [3168, 3446, 'A FICHA'], [3446, 3552, 'PRÓXIMA CASA']];
+const SECTIONS = [[0, 84, 'FLASH'], [84, 624, 'A CASA 4'], [624, 1080, 'O QUARTINHO'], [1080, 1564, 'A LENDA'], [1564, 1790, 'A MADRINHA'], [1790, 2220, 'A NOITE'], [2220, 2894, 'A PORTA'], [2894, 3168, 'A MANHÃ'], [3168, 3288, 'O SANGUE'], [3288, 3566, 'A FICHA'], [3566, 3672, 'PRÓXIMA CASA']];
 const isSmear = () => false;
 const xs = document.getElementById('xs'), xctx = xs.getContext('2d');
 function drawXSheet(t) {
